@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #1f2326;
+  --color-rust: #c1502e;
+  /* rust for small text on charcoal or the dark nav: plain rust is only 2.4:1 there */
+  --color-rust-light: #ec8c6b;
+  --color-sand: #e8dcc8;
+  --color-cream: #faf7f2;
+  --color-grey: #8a8d8f;
+  /* grey darkened for small text on cream: #8a8d8f is only 3.1:1 there */
+  --color-slate: #5f6264;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-ink: #111b21;
+
+  /* the hero video's first frame is the still, so a short fade hides the swap */
+  --animate-fade-in: fade-in 0.8s ease-out both;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }}
+
+@theme inline {
+  --font-display: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-instrument), "Segoe UI", Arial, sans-serif;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 82.5rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 2.75rem);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rust);
+    outline-offset: 3px;
+  }
+}
+
+/* Text sits on the dark side of the photo: bottom-up on phones, left-to-right from tablet */
+.hero-shade {
+  background: linear-gradient(
+    0deg,
+    rgb(31 35 38 / 0.92) 0%,
+    rgb(31 35 38 / 0.6) 42%,
+    rgb(31 35 38 / 0.12) 68%,
+    rgb(31 35 38 / 0.5) 100%
+  );
+}
+
+@media (min-width: 48rem) {
+  .hero-shade {
+    background:
+      linear-gradient(90deg, rgb(31 35 38 / 0.88) 0%, rgb(31 35 38 / 0.62) 36%, rgb(31 35 38 / 0.1) 70%, transparent 100%),
+      linear-gradient(0deg, rgb(31 35 38 / 0.5) 0%, transparent 38%),
+      linear-gradient(180deg, rgb(31 35 38 / 0.55) 0%, transparent 24%);
+  }
+}
+
+/* Liquid-glass bubbles for the navbar. Tint comes from bg-* utilities on each pill (this sits in the
+   components layer so they win); this supplies the frost, rim light and the shine across the top. */
+@layer components {
+  .water {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.08);
+    backdrop-filter: blur(14px) saturate(1.8) brightness(1.08);
+    /* rim light on top, a darker curve inside the bottom edge so it reads as a drop even on cream */
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.9),
+      inset 0 -7px 12px -7px rgb(31 35 38 / 0.16),
+      inset 0 -3px 8px rgb(255 255 255 / 0.28),
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.35),
+      0 10px 26px -12px rgb(0 0 0 / 0.5);
+  }
+
+  .water::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(120% 75% at 28% 0%, rgb(255 255 255 / 0.7), transparent 58%);
+    pointer-events: none;
+  }
+}
+
+/* A streak of light lapping the navbar capsule at an even speed. .orbit-beam rides an offset-path
+   traced round the capsule's rounded edge (999px radii clamp to a true pill); .orbit-ring masks
+   everything but a thin rim. .orbit-halo is a blurred, thicker copy that makes the glow. */
+.orbit-ring {
+  position: absolute;
+  inset: -2.5px;
+  padding: 2.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.orbit-beam {
+  position: absolute;
+  width: 180px;
+  height: 14px;
+  background: linear-gradient(to right, transparent, rgb(236 140 107 / 0.7) 45%, #f4a283 82%, #fff);
+  offset-path: rect(0 auto auto 0 round 999px);
+  offset-anchor: 100% 50%;
+  animation: orbit 6s linear infinite;
+}
+
+.orbit-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  filter: blur(7px) saturate(1.5) brightness(1.15);
+}
+
+.orbit-halo > .orbit-ring {
+  inset: -7px;
+  padding: 7px;
+}
+
+.orbit-halo .orbit-beam {
+  width: 240px;
+  height: 36px;
+  background: linear-gradient(to right, transparent, rgb(236 140 107 / 0.85) 40%, #ffb89c 80%, #fff);
+}
+
+@keyframes orbit {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-beam {
+    animation: none;
+    offset-distance: 35%;
+  }
+}
