@@ -13,6 +13,7 @@ import { site } from "@/site.config";
 type QuoteSource = "quote_page" | "homepage" | "contact_page";
 
 // Product, pattern and location pages link here with ?product=, ?pattern= or ?location=.
+// The cabro calculator also sends ?size= with one of the AREA_SIZES buckets.
 const PRODUCT_LINKS: Record<string, { need: string; detail?: string }> = {
   cabro: { need: "cabro-installed" },
   "retaining-wall-products": { need: "other", detail: "Retaining wall" },
@@ -22,6 +23,7 @@ function readPrefill(search: string) {
   const params = new URLSearchParams(search);
   const product = params.get("product") ?? "";
   const pattern = params.get("pattern")?.trim().slice(0, 60) || null;
+  const size = params.get("size");
   const link =
     PRODUCT_LINKS[product] ?? (QUOTE_NEEDS.some((option) => option.id === product) ? { need: product } : null);
 
@@ -30,6 +32,7 @@ function readPrefill(search: string) {
     detail: link?.detail ?? "",
     location: params.get("location")?.trim().slice(0, 120) ?? "",
     pattern,
+    size: size && AREA_SIZES.includes(size) ? size : null,
   };
 }
 
@@ -184,7 +187,13 @@ export function QuoteForm({ source }: { source: QuoteSource }) {
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {AREA_SIZES.map((size) => (
                       <label key={size} className={sizePill}>
-                        <input type="radio" name="size" value={size} className="sr-only" />
+                        <input
+                          type="radio"
+                          name="size"
+                          value={size}
+                          defaultChecked={size === prefill.size}
+                          className="sr-only"
+                        />
                         {size}
                       </label>
                     ))}

@@ -90,9 +90,9 @@ const areaServedCities = SITE.serviceAreas.map((name) => ({
   name,
 }));
 
-// The lines the business actually supplies and installs. Kept as a catalogue of
-// services rather than priced offers, matching the site's stated policy of
-// quoting each project individually instead of publishing fixed prices.
+// The lines the business actually supplies and installs, as services rather than
+// priced offers: per-m² block prices live on the price list page, but delivery
+// and installation are still quoted per project.
 const offerCatalog = {
   "@type": "OfferCatalog",
   name: "Cabro and concrete products",

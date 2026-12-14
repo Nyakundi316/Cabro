@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,8 +13,15 @@ import {
   Hammer,
   MessageCircle,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Images,
+  Play,
+  Calculator,
 } from "lucide-react";
+import { CabroCalculator } from "@/components/cabro-calculator";
 import { CABRO_FAQS } from "@/lib/cabro-faqs";
+import { PRICE_RANGE, kes } from "@/lib/price-list";
 import { whatsappLink } from "@/lib/site";
 
 /* ------------ TYPES ------------ */
@@ -38,12 +45,96 @@ type CabroProduct = {
 const BRAND_GOLD = "#c1502e";
 const BRAND_GOLD_DARK = "#ad4527";
 
-const CABRO_YARD_GALLERY = Array.from({ length: 5 }, (_, index) => ({
-  src: `/images/products/cabro/rectangular-cabro-stock-${String(index + 1).padStart(2, "0")}.jpeg`,
-  caption: index === 3
-    ? "Charcoal rectangular cabro pavers stocked in bulk for contemporary driveways and parking areas"
-    : "Natural grey rectangular cabro pavers produced in volume for clean, versatile paving layouts",
-}));
+/* ------------ YARD STOCK: one card per cabro type ------------ */
+
+type YardMedia = { kind: "photo" | "clip"; src: string; caption: string };
+
+type YardType = {
+  id: string;
+  name: string;
+  pitch: string;
+  colours: string[];
+  media: YardMedia[]; // first photo is the card cover
+};
+
+const SWATCH: Record<string, string> = {
+  Red: "#b4493a",
+  Charcoal: "#3a3d40",
+  Cream: "#e3cf9c",
+  Grey: "#a9a9a4",
+};
+
+const photo = (file: string, caption: string): YardMedia => ({
+  kind: "photo",
+  src: `/images/products/cabro/${file}.jpeg`,
+  caption,
+});
+
+const clip = (file: string, caption: string): YardMedia => ({
+  kind: "clip",
+  src: `/videos/${file}.mp4`,
+  caption,
+});
+
+// Only the sharp, well-lit shots made it in. Weathered stacks, overcast days and cluttered frames were left out
+const YARD_STOCK: YardType[] = [
+  {
+    id: "unipaver",
+    name: "Unipaver",
+    pitch: "Zigzag interlock for driveways, estate roads and busy yards.",
+    colours: ["Red", "Charcoal", "Cream"],
+    media: [
+      photo("red-unipaver-cabro-stock-02", "Red unipaver stacks, with charcoal stock behind"),
+      photo("red-unipaver-cabro-closeup", "Close-up of the red unipaver face and zigzag edge"),
+      photo("red-unipaver-cabro-stock-01", "Red unipaver cabro stacked in bulk, ready to load"),
+      clip("red-unipaver-yard-walkthrough-01", "Walking the red unipaver rows"),
+      clip("red-unipaver-yard-walkthrough-02", "Red unipaver stack up close"),
+      clip("red-unipaver-yard-walkthrough-03", "Fresh red unipaver stock"),
+    ],
+  },
+  {
+    id: "rectangular",
+    name: "Rectangular (Brick)",
+    pitch: "Clean, classic lines for walkways, verandas and driveways.",
+    colours: ["Grey", "Charcoal"],
+    media: [
+      photo("rectangular-cabro-curing-yard-01", "Rectangular cabro curing in rows across the yard"),
+      photo("rectangular-cabro-stock-06", "Grey rectangular cabro stacked in alternating courses"),
+      photo("rectangular-cabro-stock-09", "Rectangular cabro stacks ready for delivery"),
+      photo("rectangular-cabro-stock-04", "Charcoal rectangular cabro stocked in bulk"),
+    ],
+  },
+  {
+    id: "flower",
+    name: "Flower Pattern",
+    pitch: "Charcoal pieces locked around a red centre: a feature for any compound.",
+    colours: ["Charcoal", "Red"],
+    media: [
+      photo("flower-pattern-cabro-charcoal-red-01", "Flower-pattern cabro: charcoal pieces locked around a red centre"),
+      photo("flower-pattern-cabro-charcoal-red-03", "Flower-pattern sample laid out in the yard"),
+    ],
+  },
+  {
+    id: "hexagon",
+    name: "Hexagon",
+    pitch: "Star-face hexagons for patios, compounds and garden areas.",
+    colours: ["Grey", "Charcoal"],
+    media: [
+      photo("grey-hexagon-star-cabro-stack", "Grey hexagon cabro with a star-pattern face"),
+      photo("mixed-cabro-stockpile-02", "Charcoal hexagon cabro stacked in the yard"),
+    ],
+  },
+  {
+    id: "dumble",
+    name: "Dumble",
+    pitch: "Rounded interlock for walkways, compounds and school yards.",
+    colours: ["Cream", "Red"],
+    media: [
+      photo("mixed-cabro-stockpile-03", "Cream dumble stacked beside red and charcoal cabro"),
+      photo("mixed-cabro-stockpile-01", "Cream dumble stock among other patterns in the yard"),
+    ],
+  },
+];
 
 /* ------------ DATA: YOUR ACTUAL BLOCKS ------------ */
 
@@ -396,6 +487,25 @@ const cabroProducts: CabroProduct[] = [
 export default function CabroProductsPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<CabroProduct | null>(null);
+  const [viewing, setViewing] = useState<YardType | null>(null);
+  const [slide, setSlide] = useState(0);
+
+  const openYardType = (type: YardType) => {
+    setViewing(type);
+    setSlide(0);
+  };
+
+  useEffect(() => {
+    if (!viewing) return;
+    const last = viewing.media.length - 1;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setViewing(null);
+      if (e.key === "ArrowRight") setSlide((s) => (s === last ? 0 : s + 1));
+      if (e.key === "ArrowLeft") setSlide((s) => (s === 0 ? last : s - 1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [viewing]);
 
   const filteredProducts = useMemo(() => {
     if (filter === "all") return cabroProducts;
@@ -471,12 +581,19 @@ export default function CabroProductsPage() {
             <div className="flex flex-wrap gap-3 text-xs sm:text-sm text-[#3d4246]">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white shadow-sm border border-sand">
                 <Ruler className="w-4 h-4 text-[#4f5356]" />
-                60mm &amp; 80mm thickness options
+                50mm, 60mm &amp; 80mm thickness options
               </div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white shadow-sm border border-sand">
                 <Grid3X3 className="w-4 h-4 text-[#4f5356]" />
                 Brick, Dumble, Trihex, Unipaver &amp; more
               </div>
+              <a
+                href="#calculator"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal text-white shadow-sm transition hover:bg-[#2c3134]"
+              >
+                <Calculator className="w-4 h-4 text-rust-light" />
+                From {kes(PRICE_RANGE.from)}/m² · price your area
+              </a>
             </div>
           </motion.div>
         </div>
@@ -555,22 +672,107 @@ export default function CabroProductsPage() {
           ))}
         </div>
 
-        <section className="mt-14" aria-labelledby="cabro-yard-gallery-heading">
-          <h2 id="cabro-yard-gallery-heading" className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
-            Fresh from our production yard
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#4f5356]">
-            Rectangular cabro stock manufactured and cured for residential, commercial and estate paving orders.
-          </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CABRO_YARD_GALLERY.map((photo) => (
-              <figure key={photo.src} className="overflow-hidden rounded-2xl border border-sand bg-white shadow-sm">
-                <div className="relative aspect-[4/3]">
-                  <Image src={photo.src} alt={photo.caption} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                </div>
-                <figcaption className="px-4 py-3 text-sm text-[#4f5356]">{photo.caption}</figcaption>
-              </figure>
-            ))}
+        <section className="mt-16" aria-labelledby="cabro-yard-gallery-heading">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
+            <div className="max-w-xl">
+              <h2 id="cabro-yard-gallery-heading" className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+                Fresh from our production yard
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#4f5356]">
+                Real photos from our Kiambu yard, grouped by pattern. Tap a
+                pattern to see every shot.
+              </p>
+            </div>
+            <p className="text-xs sm:text-sm text-[#8a8f92] tabular-nums">
+              {YARD_STOCK.length} patterns ·{" "}
+              {YARD_STOCK.flatMap((t) => t.media).filter((m) => m.kind === "clip").length} yard clips
+            </p>
+          </div>
+
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+            {YARD_STOCK.map((type, index) => {
+              const photos = type.media.filter((m) => m.kind === "photo");
+              const clipCount = type.media.length - photos.length;
+              const lead = index === 0;
+
+              return (
+                <motion.button
+                  key={type.id}
+                  type="button"
+                  onClick={() => openYardType(type)}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.4, delay: index * 0.07, ease: "easeOut" }}
+                  aria-label={`View ${type.name} cabro photos`}
+                  className={`group relative overflow-hidden rounded-2xl bg-[#e4dccd] text-left shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-lg ${
+                    lead ? "col-span-2 aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto" : "aspect-[4/5]"
+                  }`}
+                >
+                  {lead ? (
+                    <div className="absolute inset-0 grid grid-cols-[1.4fr_1fr] grid-rows-2 gap-1">
+                      {photos.slice(0, 3).map((p, i) => (
+                        <div key={p.src} className={`relative overflow-hidden ${i === 0 ? "row-span-2" : ""}`}>
+                          <Image
+                            src={p.src}
+                            alt={p.caption}
+                            fill
+                            className="object-cover transition-transform duration-700 group-hover:scale-105"
+                            sizes={i === 0 ? "(max-width: 1024px) 60vw, 40vw" : "(max-width: 1024px) 40vw, 25vw"}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <Image
+                      src={photos[0].src}
+                      alt={photos[0].caption}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 1024px) 50vw, 33vw"
+                    />
+                  )}
+
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-charcoal tabular-nums shadow-sm">
+                    <span className="inline-flex items-center gap-1">
+                      <Images className="h-3.5 w-3.5" />
+                      {photos.length}
+                    </span>
+                    {clipCount > 0 && (
+                      <span className="inline-flex items-center gap-1 border-l border-charcoal/15 pl-2">
+                        <Play className="h-3 w-3 fill-current" />
+                        {clipCount}
+                      </span>
+                    )}
+                  </span>
+
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3.5 pb-3.5 pt-14 sm:px-5 sm:pb-5">
+                    <h3 className={`font-display font-bold text-white ${lead ? "text-xl sm:text-2xl" : "text-base sm:text-xl"}`}>
+                      {type.name}
+                    </h3>
+                    <p className={`mt-1 max-w-sm text-xs sm:text-sm text-white/75 ${lead ? "" : "hidden sm:block"}`}>
+                      {type.pitch}
+                    </p>
+                    <div className="mt-2.5 flex items-center justify-between gap-2">
+                      <span className="flex -space-x-1">
+                        {type.colours.map((c) => (
+                          <span
+                            key={c}
+                            title={c}
+                            className="h-4 w-4 rounded-full ring-2 ring-black/40"
+                            style={{ backgroundColor: SWATCH[c] }}
+                          />
+                        ))}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-white">
+                        View
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </div>
+                </motion.button>
+              );
+            })}
           </div>
         </section>
 
@@ -684,53 +886,30 @@ export default function CabroProductsPage() {
           </div>
         </div>
 
-        {/* PRICING FACTORS */}
-        <div className="mt-14 rounded-2xl border border-sand bg-white p-6 sm:p-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
-            What determines cabro prices in Kenya?
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed max-w-3xl">
-            We don&apos;t publish fixed prices on the website because material
-            and transport costs change. Instead,{" "}
-            <Link
-              href="/quote"
-              className="font-semibold text-[#ad4527] hover:underline"
-            >
-              request a current quotation
-            </Link>{" "}
-            and we&apos;ll price your exact project. The main factors that move
-            the price are:
-          </p>
-          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm text-[#2c3134]">
-            {[
-              "Block thickness — 60mm vs 80mm",
-              "Colour — grey vs coloured or mixed",
-              "Pattern and any decorative layout",
-              "Order quantity and project size",
-              "Site preparation and excavation needed",
-              "Delivery distance from our Kiambu yard",
-              "Kerbs, edge restraints and drainage",
-              "Supply-only vs full installation",
-            ].map((factor) => (
-              <li
-                key={factor}
-                className="rounded-xl bg-[#f3ece1] border border-[#ede4d5] px-3 py-2.5"
+        {/* PRICE CALCULATOR */}
+        <section
+          id="calculator"
+          aria-labelledby="cabro-calculator-heading"
+          className="mt-14 scroll-mt-28 rounded-3xl border border-sand bg-white p-5 sm:p-8"
+        >
+          <div className="mb-8 max-w-2xl">
+            <h2 id="cabro-calculator-heading" className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+              Cabro prices per m², worked out for your area
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+              Enter your area and every block on our price list is priced for it. Delivery and installation depend
+              on your site, so we quote those separately. See{" "}
+              <Link
+                href="/cabro-blocks-prices-kenya"
+                className="font-semibold text-[#ad4527] hover:underline"
               >
-                {factor}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-sm text-[#4f5356]">
-            Full details on the{" "}
-            <Link
-              href="/cabro-blocks-prices-kenya"
-              className="font-semibold text-[#ad4527] hover:underline"
-            >
-              cabro blocks prices in Kenya
-            </Link>{" "}
-            page.
-          </p>
-        </div>
+                what else goes into the final cost
+              </Link>
+              .
+            </p>
+          </div>
+          <CabroCalculator />
+        </section>
 
         {/* FAQ */}
         <div className="mt-14">
@@ -866,6 +1045,147 @@ export default function CabroProductsPage() {
                   </div>
                 </div>
               </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* YARD VIEWER: every photo and clip for one cabro type */}
+      <AnimatePresence>
+        {viewing && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setViewing(null)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${viewing.name} cabro photos`}
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 40, opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="relative grid max-h-[94vh] w-full max-w-5xl overflow-y-auto rounded-2xl bg-[#1d2022] text-white shadow-2xl lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="relative h-[50vh] bg-black sm:h-[60vh] lg:h-[80vh]">
+                {viewing.media[slide].kind === "photo" ? (
+                  <Image
+                    key={viewing.media[slide].src}
+                    src={viewing.media[slide].src}
+                    alt={viewing.media[slide].caption}
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                  />
+                ) : (
+                  <video
+                    key={viewing.media[slide].src}
+                    src={viewing.media[slide].src}
+                    controls
+                    autoPlay
+                    muted
+                    playsInline
+                    className="h-full w-full object-contain"
+                  />
+                )}
+
+                <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs tabular-nums">
+                  {slide + 1} / {viewing.media.length}
+                </span>
+
+                {viewing.media.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setSlide((s) => (s === 0 ? viewing.media.length - 1 : s - 1))}
+                      className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/55 p-2 hover:bg-black/80"
+                      aria-label="Previous"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSlide((s) => (s === viewing.media.length - 1 ? 0 : s + 1))}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/55 p-2 hover:bg-black/80"
+                      aria-label="Next"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-4 p-5 sm:p-6 lg:overflow-y-auto">
+                <div className="pr-10">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#e0a58f]">
+                    From our yard
+                  </p>
+                  <h3 className="font-display mt-1 text-2xl font-bold">{viewing.name}</h3>
+                  <p className="mt-1.5 text-sm text-white/70">{viewing.pitch}</p>
+                </div>
+
+                <p className="min-h-10 text-sm text-white/90" aria-live="polite">
+                  {viewing.media[slide].caption}
+                </p>
+
+                <div className="grid grid-cols-5 gap-2 sm:grid-cols-6 lg:grid-cols-3">
+                  {viewing.media.map((m, i) => (
+                    <button
+                      key={m.src}
+                      type="button"
+                      onClick={() => setSlide(i)}
+                      aria-label={m.caption}
+                      aria-current={i === slide}
+                      className={`relative aspect-square overflow-hidden rounded-lg ring-2 transition ${
+                        i === slide ? "ring-[#e0a58f]" : "ring-transparent opacity-55 hover:opacity-100"
+                      }`}
+                    >
+                      {m.kind === "photo" ? (
+                        <Image src={m.src} alt="" fill className="object-cover" sizes="96px" />
+                      ) : (
+                        <>
+                          <video src={`${m.src}#t=0.1`} muted playsInline preload="metadata" className="h-full w-full object-cover" />
+                          <Play className="absolute inset-0 m-auto h-5 w-5 fill-white text-white drop-shadow" />
+                        </>
+                      )}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="mt-auto flex flex-wrap gap-2 pt-2">
+                  <Link
+                    href={`/quote?product=cabro&pattern=${encodeURIComponent(viewing.name)}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-rust px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#ad4527]"
+                  >
+                    Get a quote
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href={whatsappLink(
+                      `Hello Nairobi Cabros, I saw your ${viewing.name} cabro on the website. Please share availability and a quotation.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition hover:bg-white/10"
+                  >
+                    <MessageCircle className="h-4 w-4 text-rust-light" />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setViewing(null)}
+                className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-2 hover:bg-black/80"
+                aria-label="Close photos"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </motion.div>
           </motion.div>
         )}

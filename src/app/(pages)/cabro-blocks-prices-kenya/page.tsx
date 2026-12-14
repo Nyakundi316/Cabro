@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowRight,
   MessageCircle,
   Layers,
-  Palette,
-  Ruler,
   Truck,
   Shovel,
   Waves,
@@ -15,12 +14,13 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
+import { CabroCalculator } from "@/components/cabro-calculator";
 import { SITE, whatsappLink } from "@/lib/site";
 import { breadcrumbList, faqPage } from "@/lib/schema";
+import { PAVING_BLOCKS, PRICE_RANGE, kes } from "@/lib/price-list";
 
-const pageTitle = "Cabro Blocks Prices in Kenya | What Determines the Cost";
-const pageDescription =
-  "Understand what cabro blocks cost in Kenya: how thickness, colour, pattern, project size, site preparation and transport affect the price, and how to get an accurate quotation for supply or full installation.";
+const pageTitle = "Cabro Blocks Prices in Kenya | Price per m² & Calculator";
+const pageDescription = `Cabro blocks prices in Kenya per square metre: ordinary cabro from ${kes(PRICE_RANGE.from)} and 3D paving blocks from ${kes(PRICE_RANGE.threeDFrom)} per m². Enter your area in the calculator to price your project.`;
 
 export const metadata: Metadata = {
   title: { absolute: `${pageTitle} | ${SITE.name}` },
@@ -34,42 +34,21 @@ export const metadata: Metadata = {
   },
 };
 
-const costFactors = [
+const ordinaryPrices = PAVING_BLOCKS.filter((block) => block.family === "ordinary");
+
+// The price list covers the blocks. These are the parts of a job it can't price for you
+const beyondTheBlocks = [
   {
-    icon: Ruler,
-    factor: "Block thickness",
+    icon: Truck,
+    factor: "Transport distance",
     explain:
-      "80mm heavy-duty blocks use more concrete than 60mm residential blocks, so they cost more per piece — and per square metre installed.",
-  },
-  {
-    icon: Palette,
-    factor: "Colour",
-    explain:
-      "Plain grey is the most economical. Red, charcoal, yellow and mixed-colour blocks carry a premium because of the pigments used in production.",
-  },
-  {
-    icon: Layers,
-    factor: "Pattern & layout",
-    explain:
-      "Standard interlocking layouts are quickest to lay. Decorative designs — medallions, borders, multi-colour patterns, 3D effects — need more cutting and skilled labour.",
-  },
-  {
-    icon: Boxes,
-    factor: "Project size",
-    explain:
-      "Larger orders bring the per-piece and per-square-metre rate down. Small areas carry proportionally more setup and transport cost.",
+      "Cabro is heavy. Delivery from our Kiambu yard is priced by distance and tonnage, so a site in Ruiru costs less to reach than one across the country.",
   },
   {
     icon: Shovel,
     factor: "Site preparation",
     explain:
       "Soft ground, demolition of old surfaces, deep excavation or levelling of slopes all add to the installed cost before a single block is laid.",
-  },
-  {
-    icon: Truck,
-    factor: "Transport distance",
-    explain:
-      "Cabro is heavy. Delivery from our Kiambu yard is priced by distance and tonnage, so a site in Ruiru costs less to reach than one across the country.",
   },
   {
     icon: Waves,
@@ -81,25 +60,47 @@ const costFactors = [
     icon: Hammer,
     factor: "Supply-only vs installation",
     explain:
-      "Buying blocks only is the cheapest entry point. Full installation adds base materials, compaction equipment and labour — but comes with a properly prepared foundation.",
+      "Buying blocks only is the cheapest entry point. Full installation adds base materials, compaction equipment and labour, but comes with a properly prepared foundation.",
+  },
+  {
+    icon: Layers,
+    factor: "Pattern & layout",
+    explain:
+      "Standard interlocking layouts are quickest to lay. Borders, medallions and multi-colour designs need more cutting and skilled labour.",
+  },
+  {
+    icon: Boxes,
+    factor: "Project size",
+    explain:
+      "Small areas carry proportionally more setup and transport cost than large ones, so the cost per square metre of a finished job falls as the area grows.",
   },
 ];
 
 const priceFaqs = [
   {
-    question: "Why don't you publish fixed cabro prices on the website?",
+    question: "Are these cabro prices per piece or per square metre?",
     answer:
-      "Cement, aggregate, pigment and fuel prices change, and every site needs a different amount of preparation and transport. A published figure would quickly become wrong in either direction. A quotation priced against your actual project is accurate on the day you receive it.",
+      "Per square metre. Each price is for enough blocks to pave one square metre, so you can multiply it by your area directly, which is what the calculator does. The number of pieces in a square metre differs from shape to shape, so pricing by area is the fairest way to compare patterns.",
+  },
+  {
+    question: "Do the prices include delivery and installation?",
+    answer:
+      "No, the price list covers the blocks. Delivery is priced by distance and load from our Kiambu yard, and installation adds excavation, base materials, compaction, kerbs and labour. Send your location and area and we will quote both.",
+  },
+  {
+    question: "How much extra cabro should I order for cutting?",
+    answer:
+      "Blocks are cut to fit against kerbs, walls and drains, and some are lost. Around 5% extra covers most straight-edged areas. Curved layouts and 3D patterns need more cuts, so allow closer to 10%. The calculator can add either allowance for you.",
   },
   {
     question: "Is it cheaper to buy cabro blocks only and install myself?",
     answer:
-      "Supply-only has a lower upfront cost, and we deliver to your site. But cabro performance depends heavily on base preparation and compaction — a poorly prepared base leads to sinking and shifting blocks. If you use your own fundi, make sure the base is properly compacted with edge restraints.",
+      "Supply-only has a lower upfront cost, and we deliver to your site. But cabro performance depends heavily on base preparation and compaction: a poorly prepared base leads to sinking and shifting blocks. If you use your own fundi, make sure the base is properly compacted with edge restraints.",
   },
   {
     question: "What details should I share to get an accurate quote?",
     answer:
-      "Your site location, the approximate area in square metres, what will drive on it (cars only, or lorries), and any preferred pattern or colour. Photos of the site help. With that we can quote supply, delivery and installation without guesswork.",
+      "Your site location, the approximate area in square metres, what will drive on it (cars only, or lorries), and the block you picked. Photos of the site help. With that we can quote supply, delivery and installation without guesswork.",
   },
 ];
 
@@ -116,53 +117,90 @@ export default function CabroPricesPage() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {/* HEADER */}
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#3d4246]">
-            <span className="h-2 w-2 rounded-full bg-rust" />
-            Pricing guide
-          </span>
-          <h1 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
-            Cabro blocks prices in Kenya:{" "}
-            <span className="text-[#ad4527]">what determines your cost</span>
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#3d4246] leading-relaxed">
-            There is no single &ldquo;price of cabro&rdquo; in Kenya — the cost
-            of the same driveway can differ significantly depending on the
-            blocks you choose and the state of your site. This page explains
-            the eight factors that actually move the number, so the quotation
-            you receive makes sense.
-          </p>
-          <p className="mt-5 border-l-2 border-rust pl-4 text-sm text-[#4f5356] leading-relaxed">
-            Material and transport costs change through the year, so we price
-            every project individually on current rates.{" "}
-            <Link href="/quote" className="font-semibold text-[#ad4527] hover:underline">
-              Request a quotation
-            </Link>{" "}
-            for per-piece, per-square-metre, delivery and installation figures
-            for your site.
-          </p>
+        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#3d4246]">
+              <span className="h-2 w-2 rounded-full bg-rust" />
+              Price list &amp; calculator
+            </span>
+            <h1 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
+              Cabro blocks prices in Kenya,{" "}
+              <span className="text-[#ad4527]">per square metre</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-base sm:text-lg text-[#3d4246] leading-relaxed">
+              Every block we make, priced per m² straight from our catalogue. Measure your area, pick a block and
+              the calculator does the maths. Then send the estimate to us and we&apos;ll add delivery or
+              installation for your site.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-sand bg-white/70 p-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate">At a glance</p>
+            <ul className="mt-3 divide-y divide-[#ede4d5] text-sm">
+              {ordinaryPrices.map((block) => (
+                <li key={block.id} className="flex items-baseline justify-between gap-4 py-2">
+                  <span className="text-[#3d4246]">Ordinary cabro, {block.thicknessMm}mm</span>
+                  <span className="font-semibold tabular-nums text-charcoal">{kes(block.pricePerM2)}</span>
+                </li>
+              ))}
+              <li className="flex items-baseline justify-between gap-4 py-2">
+                <span className="text-[#3d4246]">3D paving blocks, 60mm</span>
+                <span className="font-semibold tabular-nums text-charcoal">
+                  {kes(PRICE_RANGE.threeDFrom)}–{PRICE_RANGE.threeDTo.toLocaleString("en-KE")}
+                </span>
+              </li>
+            </ul>
+            <a
+              href="#calculator"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#ad4527] hover:underline"
+            >
+              Price your area
+              <ArrowDown className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
 
-        {/* FACTORS */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {costFactors.map((item) => (
-            <div
-              key={item.factor}
-              className="rounded-2xl border border-sand bg-white p-5 sm:p-6"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-rust/15">
-                  <item.icon className="h-4.5 w-4.5 text-[#ad4527]" />
-                </span>
-                <h2 className="font-display text-base sm:text-lg font-bold text-charcoal">
-                  {item.factor}
-                </h2>
+        {/* CALCULATOR */}
+        <section
+          id="calculator"
+          aria-labelledby="calculator-heading"
+          className="mt-12 scroll-mt-28 rounded-3xl border border-sand bg-[#fbf8f3] p-5 sm:p-8 lg:p-10"
+        >
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
+            <h2 id="calculator-heading" className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+              Cabro price calculator
+            </h2>
+            <p className="max-w-sm text-sm text-[#4f5356]">
+              Prices are KES per m² for the blocks. Not sure of your area? Measure length and width in metres.
+            </p>
+          </div>
+          <CabroCalculator />
+        </section>
+
+        {/* BEYOND THE BLOCK PRICE */}
+        <div className="mt-16 grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12">
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+              What the price list doesn&apos;t cover
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+              The calculator prices your blocks. A finished surface also depends on getting them to site and
+              building what sits underneath. These are the parts we quote once we know your site.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {beyondTheBlocks.map((item) => (
+              <div key={item.factor} className="rounded-2xl border border-sand bg-white p-5">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-rust/15">
+                    <item.icon className="h-4.5 w-4.5 text-[#ad4527]" />
+                  </span>
+                  <h3 className="font-display text-base font-bold text-charcoal">{item.factor}</h3>
+                </div>
+                <p className="mt-3 text-sm text-[#3d4246] leading-relaxed">{item.explain}</p>
               </div>
-              <p className="mt-3 text-sm sm:text-[15px] text-[#3d4246] leading-relaxed">
-                {item.explain}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         {/* PHOTO + CONTEXT */}
@@ -181,16 +219,14 @@ export default function CabroPricesPage() {
               Budget for the whole job, not just the blocks
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
-              A common mistake is comparing per-piece block prices alone. The
-              base preparation, kerbs and drainage are what make a cabro
-              surface last — skimping there means re-doing the work within a
-              few seasons. When you compare quotes, check what each one
-              includes: excavation, base material, compaction, edge restraints
+              A common mistake is comparing block prices alone. The base preparation, kerbs and drainage are what
+              make a cabro surface last, and skimping there means re-doing the work within a few seasons. When you
+              compare quotes, check what each one includes: excavation, base material, compaction, edge restraints
               and sand filling.
             </p>
             <ul className="mt-5 space-y-2.5 text-sm">
               {[
-                { label: "View 60mm and 80mm cabro blocks", href: "/products/cabro" },
+                { label: "See our cabro patterns and colours", href: "/products/cabro" },
                 { label: "Which thickness do you need? Read the guide", href: "/guides/60mm-vs-80mm-cabro" },
                 { label: "How our installation teams work", href: "/cabro-installation-nairobi" },
                 { label: "Explore cabro project applications", href: "/projects" },
@@ -236,11 +272,10 @@ export default function CabroPricesPage() {
         <div className="mt-14 flex flex-wrap items-center gap-4 rounded-2xl bg-charcoal p-6 sm:p-8">
           <div className="mr-auto max-w-xl">
             <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
-              Get an accurate price for your project
+              Turn your estimate into a full quotation
             </h2>
             <p className="mt-1 text-sm text-white/70">
-              Send your location, area size and preferred blocks — we&apos;ll
-              respond with a detailed quotation for supply or full
+              Send your location, area size and the block you picked. We&apos;ll add delivery, or price the full
               installation.
             </p>
           </div>

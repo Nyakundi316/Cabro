@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const featured = [
-  { title: "Cabro Prices in Kenya: What Determines the Cost?", description: "Understand the site, product, preparation and delivery factors behind a reliable quotation.", href: "/cabro-blocks-prices-kenya" },
+  { title: "Cabro Prices in Kenya: Price per m² & Calculator", description: "Price every block on our list for your area, then see what delivery and installation add.", href: "/cabro-blocks-prices-kenya" },
   { title: "60mm vs 80mm Cabro Blocks", description: "Choose a thickness using the expected traffic and application.", href: "/guides/60mm-vs-80mm-cabro" },
   { title: "Cabro Installation Process", description: "Follow the work from site assessment and ground preparation to joint filling.", href: "/guides/cabro-installation-process" },
 ];

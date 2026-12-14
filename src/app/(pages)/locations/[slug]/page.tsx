@@ -34,7 +34,7 @@ export default async function ServiceAreaPage({ params }: Props) {
   const faqs = [
     { question: `Do you supply cabro blocks in ${area.name}?`, answer: `Yes. Nairobi Cabros serves ${area.name}. Delivery is quoted using the confirmed location, quantity and access requirements.` },
     { question: `Can you install cabro in ${area.name}?`, answer: "Installation is available subject to site assessment and scheduling. Share the area, expected traffic, ground condition and drainage needs for an accurate scope." },
-    { question: "How do I get an accurate quotation?", answer: "Send a location pin, approximate square metres, expected vehicle traffic and site photos. Prices are only supplied after current material, transport and site requirements are verified." },
+    { question: "How do I get an accurate quotation?", answer: "Send a location pin, approximate square metres, expected vehicle traffic and site photos. Block prices per square metre are on our price list. Delivery and installation are priced once the location, access and site requirements are confirmed." },
   ];
   return (
     <main className="min-h-screen bg-white text-charcoal">

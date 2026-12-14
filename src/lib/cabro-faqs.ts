@@ -1,5 +1,12 @@
 // Rendered on /products/cabro and mirrored into FAQPage JSON-LD in that
 // route's layout — keep the two in sync by editing only this file.
+import { PAVING_BLOCKS, PRICE_RANGE, kes } from "@/lib/price-list";
+
+const ordinaryPrices = PAVING_BLOCKS.filter((block) => block.family === "ordinary").map(
+  (block) => `${kes(block.pricePerM2)} (${block.thicknessMm}mm)`,
+);
+const ordinaryPriceText = `${ordinaryPrices.slice(0, -1).join(", ")} and ${ordinaryPrices.at(-1)}`;
+
 export const CABRO_FAQS = [
   {
     question: "What is the difference between 60mm and 80mm cabro blocks?",
@@ -8,8 +15,7 @@ export const CABRO_FAQS = [
   },
   {
     question: "How much do cabro blocks cost in Kenya?",
-    answer:
-      "Cabro prices in Kenya vary with block thickness (60mm vs 80mm), colour, pattern, order quantity and delivery distance. Installed cost also depends on site preparation, drainage and kerbs. We do not publish fixed prices because they change with materials and transport costs — request a free quotation and we will price your exact project.",
+    answer: `We price cabro per square metre. Ordinary shape cabro costs ${ordinaryPriceText} per m², and our 60mm 3D paving blocks range from ${kes(PRICE_RANGE.threeDFrom)} to ${kes(PRICE_RANGE.threeDTo)} per m². Those prices cover the blocks. Delivery from our Kiambu yard, site preparation, kerbs and installation are quoted for your site. The price calculator on our cabro pages works out the block cost for your area.`,
   },
   {
     question: "Do you supply cabro blocks only, or also install them?",

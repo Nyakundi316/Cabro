@@ -24,7 +24,7 @@ const thicknessGuide = [
 const guideLinks = [
   { label: "View 60mm and 80mm cabro blocks", href: "/products/cabro" },
   { label: "Read the full 60mm vs 80mm guide", href: "/guides/60mm-vs-80mm-cabro" },
-  { label: "What affects cabro prices in Kenya", href: "/cabro-blocks-prices-kenya" },
+  { label: "Cabro prices per m² & calculator", href: "/cabro-blocks-prices-kenya" },
   { label: "Cabro installation in Nairobi & Kiambu", href: "/cabro-installation-nairobi" },
   { label: "See completed cabro projects", href: "/projects" },
 ];
