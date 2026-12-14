@@ -1,9 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
+import { whatsappLink } from "@/lib/site";
 import {
   CheckCircle2,
   Ruler,
@@ -11,10 +12,9 @@ import {
   Waves,
   ShieldCheck,
   ArrowRight,
-  ArrowUpRight,
   MessageSquare,
   Boxes,
-  Droplets,
+  MessageCircle,
   Construction,
 } from "lucide-react";
 
@@ -29,7 +29,8 @@ const SURFACE = "#FFFFFF";
 const BORDER = "rgba(15,23,42,0.08)";
 
 // ── Images ────────────────────────────────────────────────────────
-const HERO_IMAGE = "/images/products/culverts/250mm culvert.jpg";
+const HERO_IMAGE = "/images/products/culverts/culvert-pipes-stacked-yard.jpeg";
+const DETAIL_IMAGE = "/images/products/culverts/culvert-rings-production-stock-01.jpeg";
 const STACKED_IMAGE = "/images/products/culverts/culverts.jpg";
 const INSTALLATION_IMAGE = "/images/products/culverts/Culverts under the road.jpg";
 
@@ -43,7 +44,6 @@ const GALLERY_IMAGES = [
   { src: "/images/products/culverts/culvert3.jpeg", label: "Ready for Delivery" },
   { src: "/images/products/culverts/culvert4.jpeg", label: "Quality Inspection" },
   { src: "/images/products/culverts/culvert5.jpeg", label: "Reinforced Units" },
-  { src: "/images/products/culverts/DSCN4511[1].jpg", label: "Site Installation" },
   { src: "/images/products/culverts/culvert-pipes-stacked-yard.jpeg", label: "Stacked Culvert Pipes" },
   { src: "/images/products/culverts/culvert-pipes-invert-blocks.jpeg", label: "Culverts & Invert Blocks" },
   { src: "/images/products/culverts/culvert-production-yard-wide.jpeg", label: "Production Yard" },
@@ -53,6 +53,28 @@ const GALLERY_IMAGES = [
   { src: "/images/products/culverts/culvert-pipes-steel-moulds.jpeg", label: "Fresh from the Mould" },
   { src: "/images/products/culverts/culvert-rings-production-stock-01.jpeg", label: "Culvert Rings in Production Stock" },
   { src: "/images/products/culverts/culvert-rings-production-stock-02.jpeg", label: "Cured Culvert Rings Ready for Orders" },
+];
+
+// ── Sizes ─────────────────────────────────────────────────────────
+const CULVERT_SIZES = [
+  {
+    size: "300mm",
+    title: "Small Drainage Culvert",
+    desc: "Good for lighter drainage channels, smaller residential access points, and compact water-flow paths.",
+    use: "Light drainage",
+  },
+  {
+    size: "450mm",
+    title: "Medium Drainage Culvert",
+    desc: "A balanced option for farm roads, compound entries, moderate drainage lines, and everyday site access.",
+    use: "General projects",
+  },
+  {
+    size: "600mm",
+    title: "Large Drainage Culvert",
+    desc: "Designed for stronger drainage demand, road crossings, and projects needing higher water passage capacity.",
+    use: "Heavier flow",
+  },
 ];
 
 // ── Animation variants ────────────────────────────────────────────
@@ -74,26 +96,15 @@ const fadeLeft = {
   },
 };
 
-const fadeRight = {
-  hidden: { opacity: 0, x: 22 },
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.56, ease: [0.22, 1, 0.36, 1] as const },
-  },
-};
-
 const stagger = {
   hidden: {},
   show: { transition: { staggerChildren: 0.1, delayChildren: 0.08 } },
 };
 
-// ── Global font injection ─────────────────────────────────────────
+// ── Page styles (fonts come from the site theme, like every other page) ──
 const FONT_STYLE = `
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
-
-  .culvert-display { font-family: 'Barlow Condensed', sans-serif; }
-  .culvert-body { font-family: 'DM Sans', sans-serif; }
+  .culvert-display { font-family: var(--font-display); }
+  .culvert-body { font-family: var(--font-sans); }
 
   .section-shell {
     position: relative;
@@ -111,7 +122,7 @@ const FONT_STYLE = `
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.03em;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
   }
 
   .btn-amber-solid {
@@ -126,7 +137,7 @@ const FONT_STYLE = `
     padding: 14px 24px;
     font-size: 0.92rem;
     font-weight: 700;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     box-shadow: 0 10px 24px rgba(184,134,11,0.24);
   }
 
@@ -148,7 +159,7 @@ const FONT_STYLE = `
     padding: 14px 24px;
     font-size: 0.92rem;
     font-weight: 600;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     backdrop-filter: blur(10px);
   }
 
@@ -170,7 +181,7 @@ const FONT_STYLE = `
     padding: 13px 22px;
     font-size: 0.92rem;
     font-weight: 700;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
   }
 
   .btn-light-outline:hover {
@@ -191,21 +202,6 @@ const FONT_STYLE = `
     border: 1px solid ${BORDER};
     border-radius: 24px;
     box-shadow: 0 16px 40px rgba(15,23,42,0.05);
-  }
-
-  .hero-grid-line {
-    background-image:
-      linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
-    background-size: 36px 36px;
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
-  }
-
-  .metric-card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 18px;
-    backdrop-filter: blur(10px);
   }
 
   .size-card {
@@ -234,8 +230,8 @@ const FONT_STYLE = `
     border-radius: 18px;
     background: linear-gradient(135deg, ${AMBER_DARK} 0%, ${AMBER} 100%);
     color: ${DARK};
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.7rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
     font-weight: 800;
     box-shadow: 0 12px 26px rgba(184,134,11,0.25);
   }
@@ -285,256 +281,122 @@ function SectionTag({
   );
 }
 
-// ── Hero stat card ────────────────────────────────────────────────
-function MetricCard({
-  icon,
-  label,
-  value,
-}: {
-  icon: ReactNode;
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="metric-card p-4">
-      <div className="flex items-start gap-3">
-        <div
-          className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0"
-          style={{
-            background: "rgba(255,191,0,0.12)",
-            color: AMBER,
-            border: "1px solid rgba(255,191,0,0.18)",
-          }}
-        >
-          {icon}
-        </div>
-        <div>
-          <p
-            className="culvert-body text-[11px] uppercase tracking-[0.18em]"
-            style={{ color: "rgba(255,255,255,0.5)" }}
-          >
-            {label}
-          </p>
-          <p className="culvert-display text-2xl font-bold text-white leading-none mt-1">
-            {value}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ── HERO ──────────────────────────────────────────────────────────
+// A pipe seen end-on: dark bore, pale lip, concrete wall
+const PIPE_END =
+  "radial-gradient(circle closest-side, #34383b 0 67%, #8c8981 68%, #dcd8ce 71% 77%, #c2beb4 86%, #a29e95 100%)";
+
 function Hero() {
   return (
-    <section className="relative overflow-hidden" style={{ background: DARK }}>
-      <style>{FONT_STYLE}</style>
+    <section className="border-b border-sand bg-[#f3ece1]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 md:pt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-16 lg:px-8 lg:pb-20">
+        <div className="flex flex-col">
+          <nav aria-label="Breadcrumb" className="text-sm text-slate">
+            <Link href="/products" className="transition hover:text-charcoal">
+              Products
+            </Link>
+            <span aria-hidden className="mx-2 text-charcoal/30">/</span>
+            <span aria-current="page" className="font-medium text-charcoal">
+              Culverts
+            </span>
+          </nav>
 
-      <div className="absolute inset-0 hero-grid-line pointer-events-none opacity-40" />
-      <div
-        className="absolute -top-20 left-0 w-[560px] h-[340px] pointer-events-none"
-        style={{
-          background: `radial-gradient(circle at 10% 0%, rgba(255,191,0,0.15) 0%, transparent 65%)`,
-        }}
-      />
-      <div
-        className="absolute bottom-0 right-0 w-[540px] h-[340px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at 100% 100%, rgba(51,65,85,0.45) 0%, transparent 65%)",
-        }}
-      />
+          <h1 className="font-display mt-6 text-[2.5rem] font-extrabold leading-[1.02] tracking-tight text-charcoal sm:text-5xl lg:text-[3.6rem]">
+            Reinforced concrete culverts,{" "}
+            <span className="text-[#ad4527]">cast at our Kiambu yard</span>
+          </h1>
 
-      <div className="relative z-10 container mx-auto px-5 sm:px-8 lg:px-12 pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            animate="show"
-            className="max-w-2xl"
-          >
-            <motion.div variants={fadeUp}>
-              <SectionTag dark>Precast Culvert Solutions</SectionTag>
-            </motion.div>
+          <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-[#3d4246] sm:text-lg">
+            Precast culvert pipes for stormwater drains, road crossings and driveway entrances. Tell us the
+            diameter, how many pieces and where the site is, and we&apos;ll quote supply and delivery.
+          </p>
 
-            <motion.h1
-              variants={fadeUp}
-              className="font-display culvert-display text-white font-extrabold leading-[0.92]"
-              style={{
-                fontSize: "clamp(3rem, 7vw, 5.6rem)",
-                letterSpacing: "-0.02em",
-              }}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/quote?product=culverts"
+              className="group inline-flex items-center gap-2 rounded-full bg-rust px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-rust/20 transition hover:bg-[#ad4527]"
             >
-              Strong concrete culverts for
-              <br />
-              <span style={{ color: AMBER }}>roads, drainage & access works</span>
-            </motion.h1>
-
-            <motion.p
-              variants={fadeUp}
-              className="culvert-body mt-5 text-sm sm:text-base leading-relaxed max-w-[58ch]"
-              style={{ color: "rgba(255,255,255,0.68)" }}
+              Get a culvert quote
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href={whatsappLink(
+                "Hello Nairobi Cabros, I'm looking at your concrete culverts. Please share the sizes in stock and a price for ___ pieces of ___mm, delivered to ____."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-charcoal/20 bg-white/60 px-5 py-3.5 text-sm font-semibold text-charcoal transition hover:border-charcoal/40 hover:bg-white"
             >
-              Reinforced culverts designed for dependable water flow, site access,
-              road crossings, and drainage infrastructure. Built for practical use,
-              clean installation, and long-term performance.
-            </motion.p>
+              <MessageCircle className="h-4 w-4 text-[#1a9e4b]" />
+              Check stock on WhatsApp
+            </a>
+          </div>
 
-            <motion.div
-              variants={fadeUp}
-              className="mt-8 flex flex-col sm:flex-row gap-3"
-            >
-              <Link href="/contact" className="btn-amber-solid">
-                <MessageSquare className="w-4 h-4" />
-                Request a Quote
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-
-              <Link href="/contact" className="btn-dark-outline">
-                Ask About Sizes
-              </Link>
-            </motion.div>
-
-            <motion.div
-              variants={fadeUp}
-              className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3"
-            >
-              <MetricCard
-                icon={<Ruler size={18} />}
-                label="Sizes"
-                value="300 / 450 / 600"
-              />
-              <MetricCard
-                icon={<ShieldCheck size={18} />}
-                label="Material"
-                value="Reinforced"
-              />
-              <MetricCard
-                icon={<Truck size={18} />}
-                label="Supply"
-                value="Delivery"
-              />
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            variants={fadeRight}
-            initial="hidden"
-            animate="show"
-            className="relative"
-          >
-            <div className="image-frame">
-              <div className="relative h-[360px] sm:h-[430px] lg:h-[520px]">
-                <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/25 to-transparent" />
-
-                <Image
-                  src={HERO_IMAGE}
-                  alt="Concrete culverts stacked and ready for supply"
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="(max-width:1024px) 100vw, 50vw"
-                />
-
-                <div className="absolute top-5 left-5 z-20">
-                  <div
-                    className="culvert-body inline-flex items-center gap-2 rounded-full px-3 py-2 text-[11px] font-semibold"
-                    style={{
-                      background: "rgba(10,10,10,0.78)",
-                      border: "1px solid rgba(255,191,0,0.22)",
-                      color: AMBER,
-                      backdropFilter: "blur(8px)",
-                    }}
-                  >
-                    <CheckCircle2 size={13} />
-                    Reinforced precast concrete
-                  </div>
-                </div>
-
-                <div className="absolute bottom-5 left-5 right-5 z-20">
-                  <div
-                    className="rounded-2xl p-4 sm:p-5"
-                    style={{
-                      background: "rgba(8,15,28,0.68)",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      backdropFilter: "blur(10px)",
-                    }}
-                  >
-                    <p className="culvert-display text-white text-xl sm:text-2xl font-bold leading-none">
-                      Reliable culverts for real project conditions
-                    </p>
-                    <p
-                      className="culvert-body mt-2 text-xs sm:text-sm"
-                      style={{ color: "rgba(255,255,255,0.6)" }}
-                    >
-                      Built for site drainage, access crossings, compound entries,
-                      and infrastructure works.
-                    </p>
-                  </div>
-                </div>
-              </div>
+          {/* Sits at the foot of the column on desktop, level with the bottom of the photo */}
+          <div className="mt-12 lg:mt-auto lg:pt-12">
+            <div className="flex items-baseline justify-between gap-4 border-t border-charcoal/10 pt-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate">
+                Diameters, drawn to scale
+              </p>
+              <a href="#sizes" className="text-sm font-semibold text-[#ad4527] hover:underline">
+                Compare sizes
+              </a>
             </div>
-
-            <div
-              className="hidden lg:block absolute -bottom-6 -left-8 light-card p-4 max-w-[220px]"
-              style={{ background: "rgba(255,255,255,0.98)" }}
-            >
-              <div className="flex items-start gap-3">
-                <div
-                  className="h-11 w-11 rounded-2xl flex items-center justify-center shrink-0"
-                  style={{ background: `${AMBER_DARK}18`, color: AMBER_DARK }}
-                >
-                  <Droplets size={18} />
-                </div>
-                <div>
-                  <p
-                    className="culvert-body text-[11px] uppercase tracking-[0.18em]"
-                    style={{ color: MUTED }}
-                  >
-                    Best use
-                  </p>
-                  <p
-                    className="culvert-display text-xl font-bold leading-none mt-1"
-                    style={{ color: DARK }}
-                  >
-                    Drainage flow
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            <ul className="mt-5 flex items-end gap-5 sm:gap-10">
+              {CULVERT_SIZES.map((item, i) => (
+                <li key={item.size}>
+                  <motion.span
+                    aria-hidden
+                    initial={{ scale: 0.4, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 220, damping: 17, delay: 0.3 + i * 0.12 }}
+                    className="block size-[calc(var(--mm)*0.15px)] rounded-full shadow-[0_8px_14px_-8px_rgba(31,35,38,0.55)] sm:size-[calc(var(--mm)*0.19px)]"
+                    style={{ "--mm": Number.parseInt(item.size, 10), background: PIPE_END } as CSSProperties}
+                  />
+                  <p className="font-display mt-3 text-base font-bold text-charcoal">{item.size}</p>
+                  <p className="text-xs text-slate">{item.use}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
-  );
-}
 
-// ── SPEC STRIP ────────────────────────────────────────────────────
-function SpecsBar() {
-  const items = [
-    "300mm available",
-    "450mm available",
-    "600mm available",
-    "Reinforced concrete",
-    "Delivery support",
-  ];
+        <div className="relative">
+          <motion.div
+            initial={{ clipPath: "inset(0 0 0 100%)" }}
+            animate={{ clipPath: "inset(0 0 0 0%)" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="relative aspect-[4/5] overflow-hidden rounded-[28px] sm:aspect-[5/4] lg:aspect-[4/5]"
+          >
+            <Image
+              src={HERO_IMAGE}
+              alt="Rows of precast concrete culvert pipes in stock at the Nairobi Cabros yard"
+              fill
+              preload
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover object-[center_68%]"
+            />
+            <span className="absolute bottom-4 right-4 rounded-full bg-charcoal/80 px-3 py-1.5 text-xs font-medium text-white backdrop-blur">
+              Ready stock, Kiambu yard
+            </span>
+          </motion.div>
 
-  return (
-    <section
-      style={{
-        background: SURFACE,
-        borderTop: `1px solid ${BORDER}`,
-        borderBottom: `1px solid ${BORDER}`,
-      }}
-    >
-      <div className="container mx-auto px-5 sm:px-8 lg:px-12 py-5">
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
-          {items.map((item) => (
-            <div key={item} className="spec-strip culvert-body text-sm font-semibold">
-              {item}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.7, ease: "easeOut" }}
+            className="absolute -left-10 bottom-12 hidden w-36 overflow-hidden rounded-2xl border-4 border-[#f3ece1] shadow-xl lg:block xl:-left-10 xl:w-44"
+          >
+            <div className="relative aspect-square">
+              <Image
+                src={DETAIL_IMAGE}
+                alt="Close-up of the joint end of a precast culvert pipe"
+                fill
+                sizes="176px"
+                className="object-cover object-[center_78%]"
+              />
             </div>
-          ))}
+          </motion.div>
         </div>
       </div>
     </section>
@@ -586,9 +448,9 @@ function ProductOverview() {
 
             <motion.h2
               variants={fadeUp}
-              className="font-display culvert-display font-extrabold leading-[0.94]"
+              className="font-display culvert-display font-extrabold leading-[1.06]"
               style={{
-                fontSize: "clamp(2.2rem, 5vw, 4rem)",
+                fontSize: "clamp(1.9rem, 3.6vw, 3rem)",
                 letterSpacing: "-0.02em",
                 color: DARK,
               }}
@@ -650,29 +512,8 @@ function ProductOverview() {
 
 // ── AVAILABLE SIZES ───────────────────────────────────────────────
 function AvailableSizes() {
-  const sizes = [
-    {
-      size: "300mm",
-      title: "Small Drainage Culvert",
-      desc: "Good for lighter drainage channels, smaller residential access points, and compact water-flow paths.",
-      use: "Light drainage",
-    },
-    {
-      size: "450mm",
-      title: "Medium Drainage Culvert",
-      desc: "A balanced option for farm roads, compound entries, moderate drainage lines, and everyday site access.",
-      use: "General projects",
-    },
-    {
-      size: "600mm",
-      title: "Large Drainage Culvert",
-      desc: "Designed for stronger drainage demand, road crossings, and projects needing higher water passage capacity.",
-      use: "Heavier flow",
-    },
-  ];
-
   return (
-    <section className="py-16 sm:py-20 lg:py-24" style={{ background: SURFACE }}>
+    <section id="sizes" className="scroll-mt-28 py-16 sm:py-20 lg:py-24" style={{ background: SURFACE }}>
       <div className="container mx-auto px-5 sm:px-8 lg:px-12">
         <motion.div
           variants={stagger}
@@ -690,9 +531,9 @@ function AvailableSizes() {
           >
             <div className="max-w-2xl">
               <h2
-                className="font-display culvert-display font-extrabold leading-[0.94]"
+                className="font-display culvert-display font-extrabold leading-[1.06]"
                 style={{
-                  fontSize: "clamp(2.2rem, 5vw, 4rem)",
+                  fontSize: "clamp(1.9rem, 3.6vw, 3rem)",
                   letterSpacing: "-0.02em",
                   color: DARK,
                 }}
@@ -713,7 +554,7 @@ function AvailableSizes() {
           </motion.div>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {sizes.map((item) => (
+            {CULVERT_SIZES.map((item) => (
               <motion.div key={item.size} variants={fadeUp} className="size-card p-6">
                 <div className="flex items-center justify-between gap-4">
                   <div className="number-badge">{item.size.replace("mm", "")}</div>
@@ -726,7 +567,7 @@ function AvailableSizes() {
                 <h3
                   className="font-display culvert-display font-bold mt-6"
                   style={{
-                    fontSize: "clamp(1.35rem, 2.5vw, 1.7rem)",
+                    fontSize: "clamp(1.2rem, 2vw, 1.45rem)",
                     color: DARK,
                     lineHeight: 1,
                   }}
@@ -781,9 +622,9 @@ function PhotoGallery() {
 
           <motion.h2
             variants={fadeUp}
-            className="font-display culvert-display font-extrabold leading-[0.94] mb-10"
+            className="font-display culvert-display font-extrabold leading-[1.06] mb-10"
             style={{
-              fontSize: "clamp(2rem, 4.5vw, 3.4rem)",
+              fontSize: "clamp(1.8rem, 3.3vw, 2.6rem)",
               letterSpacing: "-0.02em",
               color: DARK,
             }}
@@ -878,7 +719,7 @@ function InstallationAndUse() {
                 </div>
                 <div>
                   <h3
-                    className="font-display culvert-display text-2xl font-bold leading-none"
+                    className="font-display culvert-display text-2xl font-bold leading-tight"
                     style={{ color: DARK }}
                   >
                     Built for dependable field use
@@ -907,9 +748,9 @@ function InstallationAndUse() {
 
             <motion.h2
               variants={fadeUp}
-              className="font-display culvert-display font-extrabold leading-[0.94]"
+              className="font-display culvert-display font-extrabold leading-[1.06]"
               style={{
-                fontSize: "clamp(2.2rem, 5vw, 4rem)",
+                fontSize: "clamp(1.9rem, 3.6vw, 3rem)",
                 letterSpacing: "-0.02em",
                 color: DARK,
               }}
@@ -941,7 +782,7 @@ function InstallationAndUse() {
                     </div>
                     <div>
                       <h3
-                        className="font-display culvert-display text-xl font-bold leading-none"
+                        className="font-display culvert-display text-xl font-bold leading-tight"
                         style={{ color: DARK }}
                       >
                         {item.title}
@@ -1001,9 +842,9 @@ function CTA() {
               <SectionTag dark>Ready to Order?</SectionTag>
 
               <h2
-                className="font-display culvert-display text-white font-extrabold leading-[0.94]"
+                className="font-display culvert-display text-white font-extrabold leading-[1.06]"
                 style={{
-                  fontSize: "clamp(2.2rem, 5vw, 4rem)",
+                  fontSize: "clamp(1.9rem, 3.6vw, 3rem)",
                   letterSpacing: "-0.02em",
                 }}
               >
@@ -1042,14 +883,16 @@ function CTA() {
 // ── PAGE ──────────────────────────────────────────────────────────
 export default function CulvertPage() {
   return (
+    <MotionConfig reducedMotion="user">
     <main className="overflow-x-hidden antialiased bg-white">
+      <style>{FONT_STYLE}</style>
       <Hero />
-      <SpecsBar />
       <ProductOverview />
       <AvailableSizes />
       <PhotoGallery />
       <InstallationAndUse />
       <CTA />
     </main>
+    </MotionConfig>
   );
 }

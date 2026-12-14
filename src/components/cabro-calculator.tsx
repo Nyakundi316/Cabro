@@ -249,11 +249,15 @@ export function CabroCalculator() {
 
             <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-charcoal/10 pb-2">
               <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate">Ordinary shape cabro</h4>
-              <span className="text-xs text-slate">Choose a thickness</span>
+              <span className="hidden text-xs text-slate sm:inline">Choose a thickness</span>
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-2.5 sm:gap-3">
+            {/* Rows like the 3D list on phones, three tiles side by side from sm up */}
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-3 sm:gap-3">
               {ordinary.map((b) => (
-                <label key={b.id} className={`${blockChoice} flex flex-col`}>
+                <label
+                  key={b.id}
+                  className={`${blockChoice} flex items-center gap-3 p-2 pr-3.5 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0`}
+                >
                   <input
                     type="radio"
                     name={`${uid}-block`}
@@ -262,20 +266,20 @@ export function CabroCalculator() {
                     className="sr-only"
                   />
                   <CheckBadge />
-                  <span className="relative h-16 overflow-hidden rounded-t-[11px] sm:h-20">
-                    <Image src={b.image} alt="" fill sizes="(max-width: 640px) 33vw, 200px" className="object-cover" />
+                  <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg sm:h-20 sm:w-auto sm:rounded-b-none sm:rounded-t-[11px]">
+                    <Image src={b.image} alt="" fill sizes="(max-width: 640px) 56px, 200px" className="object-cover" />
                   </span>
-                  <span className="px-3 py-2.5">
-                    <span className="block font-display text-lg font-bold leading-tight text-charcoal">
+                  <span className="min-w-0 flex-1 sm:px-3 sm:pt-2.5 sm:pb-2.5">
+                    <span className="block font-display text-base font-bold leading-tight text-charcoal sm:text-lg">
                       {b.thicknessMm}mm
                     </span>
                     <span className="block text-xs text-slate">{kes(b.pricePerM2)} / m²</span>
-                    {priced && (
-                      <span className="mt-1.5 block text-sm font-semibold tabular-nums text-charcoal">
-                        {kes(costOf(b))}
-                      </span>
-                    )}
                   </span>
+                  {priced && (
+                    <span className="shrink-0 text-sm font-semibold tabular-nums text-charcoal sm:-mt-1 sm:px-3 sm:pb-3">
+                      {kes(costOf(b))}
+                    </span>
+                  )}
                 </label>
               ))}
             </div>
@@ -349,7 +353,7 @@ export function CabroCalculator() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: -18, opacity: 0 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
-                  className={`block font-display font-extrabold tabular-nums ${
+                  className={`block font-display font-extrabold ${
                     priced ? "text-3xl" : "pt-1.5 text-lg text-white/45"
                   }`}
                 >

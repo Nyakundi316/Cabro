@@ -84,8 +84,9 @@ export function Navbar() {
     <MotionConfig reducedMotion="user">
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
         <div className="relative z-10 mx-auto max-w-6xl px-3 pt-3 sm:px-4 md:pt-4">
-          {/* One glass capsule holds the bubbles, with a light lapping its rim (.orbit-* in globals.css) */}
-          <div className="water pointer-events-auto flex items-center justify-between gap-3 rounded-full border-white/30 bg-white/10 p-1.5">
+          {/* One glass capsule holds the bubbles, with a light lapping its rim (.orbit-* in globals.css).
+              Phones stretch it edge to edge; on desktop it hugs its contents so there are no empty gaps. */}
+          <div className="water pointer-events-auto flex items-center justify-between gap-3 rounded-full border-white/30 bg-white/10 p-1.5 lg:mx-auto lg:w-fit lg:justify-start lg:gap-4">
             <span aria-hidden="true" className="orbit-halo">
               <span className="orbit-ring">
                 <span className="orbit-beam" />
