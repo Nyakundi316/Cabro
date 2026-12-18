@@ -38,9 +38,21 @@ export const viewport: Viewport = {
   themeColor: "#1f2326",
 };
 
+// Runs while <head> parses, so a saved dark theme is on <html> before anything paints.
+// Light is the default; the navbar toggle writes the choice.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${schibsted.variable} ${instrument.variable} antialiased`}>
+    <html
+      lang="en-GB"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${schibsted.variable} ${instrument.variable} antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a
           href="#main"

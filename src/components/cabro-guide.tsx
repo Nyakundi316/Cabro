@@ -34,11 +34,11 @@ export function CabroGuide() {
     <section className="py-16 lg:py-24">
       <div className="shell grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
-          <span className="text-[11px] font-semibold tracking-[0.2em] text-rust uppercase">Choosing your cabro</span>
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">Choosing your cabro</span>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">
             60mm or 80mm — which cabro blocks do you need?
           </h2>
-          <p className="mt-4 text-base leading-7 text-charcoal/75">
+          <p className="mt-4 text-base leading-7 text-ink/75">
             We manufacture interlocking cabro paving blocks at our yard on Githunguri Road, Kiambu, then deliver and
             install them with our own teams. Most projects come down to one decision: 60mm blocks for homes and light
             vehicles, or 80mm blocks where trucks and heavy traffic pass.
@@ -53,9 +53,9 @@ export function CabroGuide() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="group inline-flex items-center gap-2 font-medium text-charcoal/85 transition-colors hover:text-rust"
+                  className="group inline-flex items-center gap-2 font-medium text-ink/85 transition-colors hover:text-accent"
                 >
-                  <ArrowRight className="h-3.5 w-3.5 text-rust transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
                   {link.label}
                 </Link>
               </li>
@@ -68,14 +68,14 @@ export function CabroGuide() {
             <div key={option.thickness} className="rounded-2xl border border-sand bg-sand/30 p-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rust/12">
-                  <option.icon className="h-5 w-5 text-rust" />
+                  <option.icon className="h-5 w-5 text-accent" />
                 </span>
                 <div>
                   <h3 className="font-display text-base font-bold">{option.thickness}</h3>
                   <p className="text-xs font-medium tracking-wide text-slate uppercase">{option.suits}</p>
                 </div>
               </div>
-              <p className="mt-3 text-sm leading-6 text-charcoal/75">{option.detail}</p>
+              <p className="mt-3 text-sm leading-6 text-ink/75">{option.detail}</p>
             </div>
           ))}
 
@@ -98,7 +98,7 @@ export function CabroGuide() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/5"
             >
-              <MessageCircle className="h-4 w-4 text-rust" />
+              <MessageCircle className="h-4 w-4 text-accent" />
               WhatsApp us
             </a>
           </div>

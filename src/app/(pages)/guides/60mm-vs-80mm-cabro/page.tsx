@@ -43,20 +43,20 @@ const crumbs = breadcrumbList([
 
 export default function CabroThicknessGuide() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#f3ece1] to-white">
+    <main className="min-h-screen bg-gradient-to-b from-linen to-surface">
       <JsonLd data={crumbs} />
 
       <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {/* HEADER */}
-        <span className="inline-flex items-center gap-2 rounded-full border bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#3d4246]">
+        <span className="inline-flex items-center gap-2 rounded-full border bg-surface/80 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] uppercase text-copy">
           <span className="h-2 w-2 rounded-full bg-rust" />
           Buyer&apos;s guide
         </span>
-        <h1 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
+        <h1 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight">
           60mm vs 80mm cabro blocks:{" "}
-          <span className="text-[#ad4527]">which thickness do you need?</span>
+          <span className="text-accent-deep">which thickness do you need?</span>
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-[#3d4246] leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg text-copy leading-relaxed">
           Cabro blocks in Kenya come in two main thicknesses, and choosing
           between them is simpler than it looks: it comes down to the heaviest
           vehicle that will regularly use the surface. Get this right and the
@@ -65,8 +65,8 @@ export default function CabroThicknessGuide() {
         </p>
 
         {/* THE SHORT ANSWER */}
-        <div className="mt-8 rounded-2xl border-l-4 border-rust bg-white p-5 sm:p-6 shadow-sm">
-          <p className="text-sm sm:text-base text-[#2c3134] leading-relaxed">
+        <div className="mt-8 rounded-2xl border-l-4 border-rust bg-surface p-5 sm:p-6 shadow-sm">
+          <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
             <strong>The short answer:</strong> choose 60mm cabro for surfaces
             used by people and personal cars — driveways, compounds, walkways.
             Choose 80mm cabro anywhere lorries, buses or constant traffic will
@@ -78,44 +78,44 @@ export default function CabroThicknessGuide() {
 
         {/* SIDE BY SIDE */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
-          <section className="rounded-2xl border border-sand bg-white p-6">
+          <section className="rounded-2xl border border-sand bg-surface p-6">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rust/15">
-                <Car className="h-5 w-5 text-[#ad4527]" />
+                <Car className="h-5 w-5 text-accent-deep" />
               </span>
-              <h2 className="font-display text-xl font-bold text-charcoal">60mm cabro</h2>
+              <h2 className="font-display text-xl font-bold text-ink">60mm cabro</h2>
             </div>
-            <p className="mt-3 text-sm text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm text-copy leading-relaxed">
               The residential standard. Lighter to handle, quicker to lay, and
               available in the widest range of shapes and colours — brick,
               dumble, hexagon, wave, fan, cobblestone and decorative mixes.
             </p>
-            <ul className="mt-4 space-y-2 text-sm text-[#2c3134]">
+            <ul className="mt-4 space-y-2 text-sm text-ink-soft">
               {sixtyUses.map((use) => (
                 <li key={use} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ad4527]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep" />
                   {use}
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-sand bg-white p-6">
+          <section className="rounded-2xl border border-sand bg-surface p-6">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-charcoal">
                 <Truck className="h-5 w-5 text-rust-light" />
               </span>
-              <h2 className="font-display text-xl font-bold text-charcoal">80mm cabro</h2>
+              <h2 className="font-display text-xl font-bold text-ink">80mm cabro</h2>
             </div>
-            <p className="mt-3 text-sm text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm text-copy leading-relaxed">
               A third thicker, made for load. Profiles like trihex, unipaver
               and heavy-duty zigzag interlock tightly so braking and turning
               trucks can&apos;t shift the surface.
             </p>
-            <ul className="mt-4 space-y-2 text-sm text-[#2c3134]">
+            <ul className="mt-4 space-y-2 text-sm text-ink-soft">
               {eightyUses.map((use) => (
                 <li key={use} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ad4527]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep" />
                   {use}
                 </li>
               ))}
@@ -157,10 +157,10 @@ export default function CabroThicknessGuide() {
 
         {/* BASE PREP */}
         <section className="mt-12">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
             Thickness alone doesn&apos;t carry the load — the base does
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
             An 80mm block on a poorly compacted base will still sink. Heavy
             traffic needs a thicker, machine-compacted murram or hardcore base
             with proper edge restraints, and a light-duty base is fine under
@@ -169,7 +169,7 @@ export default function CabroThicknessGuide() {
             the full sequence on our{" "}
             <Link
               href="/cabro-installation-nairobi"
-              className="font-semibold text-[#ad4527] hover:underline"
+              className="font-semibold text-accent-deep hover:underline"
             >
               cabro installation page
             </Link>
@@ -179,10 +179,10 @@ export default function CabroThicknessGuide() {
 
         {/* COST */}
         <section className="mt-10">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
             What the choice means for your budget
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
             80mm blocks use more concrete, so they cost more per piece, and
             their heavier base adds to the installed price. That extra cost is
             only worth paying where the traffic demands it — and worth every
@@ -191,7 +191,7 @@ export default function CabroThicknessGuide() {
             most economical in both thicknesses. See{" "}
             <Link
               href="/cabro-blocks-prices-kenya"
-              className="font-semibold text-[#ad4527] hover:underline"
+              className="font-semibold text-accent-deep hover:underline"
             >
               what determines cabro prices in Kenya
             </Link>{" "}
@@ -200,8 +200,8 @@ export default function CabroThicknessGuide() {
         </section>
 
         {/* NEXT STEPS */}
-        <div className="mt-12 rounded-2xl border border-sand bg-white p-6 sm:p-8">
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-charcoal">
+        <div className="mt-12 rounded-2xl border border-sand bg-surface p-6 sm:p-8">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-ink">
             Next steps
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
@@ -213,9 +213,9 @@ export default function CabroThicknessGuide() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="group inline-flex items-center gap-2 font-medium text-[#3d4246] hover:text-[#ad4527]"
+                  className="group inline-flex items-center gap-2 font-medium text-copy hover:text-accent-deep"
                 >
-                  <ArrowRight className="h-3.5 w-3.5 text-rust transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
                   {link.label}
                 </Link>
               </li>

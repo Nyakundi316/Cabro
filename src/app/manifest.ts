@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/site.config";
 
-// Lets phones save the site to the home screen with the paver mark as its icon
+// Lets phones save the site to the home screen with the N mark from the logo as its icon
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.name,

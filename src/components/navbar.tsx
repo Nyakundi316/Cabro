@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion, type TargetAndTransition, type Variants } from "framer-motion";
-import { PhoneCall } from "lucide-react";
-import { PaverMark } from "@/components/icons";
+import { Moon, PhoneCall, Sun } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { site } from "@/site.config";
 
 // Water-bubble menu: liquid-glass pills (see .water in globals.css). Desktop shows the links in
@@ -46,9 +46,57 @@ const jelly: TargetAndTransition = {
 const squish: TargetAndTransition = { scale: 0.93 };
 
 // Light glass with dark text reads over the hero photo and the cream pages alike
-const clearGlass = "water bg-white/55 text-charcoal";
+const clearGlass = "water bg-surface/55 text-ink";
 // Small white text needs the rust nearly solid to stay readable
 const rustGlass = "water border-white/40 bg-rust/95 text-white";
+
+// The theme lives on <html data-theme>, put there before paint by the script in layout.tsx.
+// Reading it as an external store keeps the button honest without a second copy in state.
+const watchTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+};
+const isDarkTheme = () => document.documentElement.dataset.theme === "dark";
+
+function ThemeToggle() {
+  const dark = useSyncExternalStore(watchTheme, isDarkTheme, () => false);
+
+  // React's dev-only remount resets <html> to its JSX attributes, dropping the saved theme
+  useLayoutEffect(() => {
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+    } catch {
+      // storage blocked: the page stays on the server default
+    }
+  }, []);
+
+  const flip = () => {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // storage blocked: the switch still works, it just won't be remembered
+    }
+  };
+
+  // Both icons render and CSS picks one, so the right icon is there before hydration
+  return (
+    <motion.button
+      type="button"
+      aria-label="Dark mode"
+      aria-pressed={dark}
+      onClick={flip}
+      whileTap={squish}
+      className={`grid size-10.5 place-items-center rounded-full ${clearGlass}`}
+    >
+      <Moon className="col-start-1 row-start-1 size-4.5 transition-transform duration-300 dark:scale-0 dark:-rotate-90" />
+      <Sun className="col-start-1 row-start-1 size-4.5 scale-0 rotate-90 text-rust-light transition-transform duration-300 dark:scale-100 dark:rotate-0" />
+    </motion.button>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -96,13 +144,8 @@ export function Navbar() {
               <span className="orbit-beam" />
             </span>
 
-            <Link
-              href="/"
-              onClick={close}
-              className={`pointer-events-auto flex items-center gap-2.5 rounded-full px-4 py-3 font-display text-[1.05rem] leading-none font-extrabold tracking-[-0.015em] whitespace-nowrap ${clearGlass}`}
-            >
-              <PaverMark className="h-[15px] w-[27px] text-rust" />
-              {site.name}
+            <Link href="/" onClick={close} className={`pointer-events-auto shrink-0 rounded-full py-2.5 pr-3.5 pl-3 ${clearGlass}`}>
+              <BrandLogo eager className="h-5 w-auto" />
             </Link>
 
             {/* Desktop shows the links as small bubbles in the bar; below lg they live in the pop-out */}
@@ -131,6 +174,7 @@ export function Navbar() {
             </nav>
 
             <div className="pointer-events-auto flex items-center gap-2">
+              <ThemeToggle />
               <Link
                 href="/quote"
                 onClick={close}
@@ -153,12 +197,12 @@ export function Navbar() {
               >
                 <span
                   className={`absolute h-0.5 w-[18px] rounded-full transition-transform duration-300 ${
-                    isOpen ? "rotate-45 bg-white" : "-translate-y-[3.5px] bg-charcoal"
+                    isOpen ? "rotate-45 bg-white" : "-translate-y-[3.5px] bg-ink"
                   }`}
                 />
                 <span
                   className={`absolute h-0.5 w-[18px] rounded-full transition-transform duration-300 ${
-                    isOpen ? "-rotate-45 bg-white" : "translate-y-[3.5px] bg-charcoal"
+                    isOpen ? "-rotate-45 bg-white" : "translate-y-[3.5px] bg-ink"
                   }`}
                 />
               </motion.button>

@@ -15,19 +15,19 @@ const photos = [
 
 export default function ConcreteBlocksPage() {
   return (
-    <main className="min-h-screen bg-white py-14 text-charcoal sm:py-20">
+    <main className="min-h-screen bg-surface py-14 text-ink sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ad4527]">Concrete block gallery</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-deep">Concrete block gallery</p>
         <h1 className="font-display mt-3 max-w-3xl text-3xl font-bold sm:text-5xl">Machine-cut hollow and solid concrete blocks</h1>
-        <p className="mt-4 max-w-3xl leading-7 text-[#4f5356]">Explore current product imagery and choose uniform walling blocks for boundary walls, homes and commercial construction. Confirm block type, quantity and delivery location when requesting a quotation.</p>
+        <p className="mt-4 max-w-3xl leading-7 text-copy-muted">Explore current product imagery and choose uniform walling blocks for boundary walls, homes and commercial construction. Confirm block type, quantity and delivery location when requesting a quotation.</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          {["Hollow and solid options", "Uniform machine finish", "Bulk supply support"].map((item) => <span key={item} className="inline-flex items-center gap-2 rounded-full border border-sand px-3 py-1.5 text-sm"><CheckCircle2 className="h-4 w-4 text-rust" />{item}</span>)}
+          {["Hollow and solid options", "Uniform machine finish", "Bulk supply support"].map((item) => <span key={item} className="inline-flex items-center gap-2 rounded-full border border-sand px-3 py-1.5 text-sm"><CheckCircle2 className="h-4 w-4 text-accent" />{item}</span>)}
         </div>
         <section id="product-gallery" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {photos.map((photo) => (
-            <figure key={photo.src} className="overflow-hidden rounded-2xl border border-sand bg-[#f3ece1] shadow-sm">
+            <figure key={photo.src} className="overflow-hidden rounded-2xl border border-sand bg-linen shadow-sm">
               <div className="relative aspect-[4/3]"><Image src={photo.src} alt={photo.caption} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" /></div>
-              <figcaption className="p-4 text-sm leading-6 text-[#3d4246]">{photo.caption}</figcaption>
+              <figcaption className="p-4 text-sm leading-6 text-copy">{photo.caption}</figcaption>
             </figure>
           ))}
         </section>

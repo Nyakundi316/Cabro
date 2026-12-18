@@ -50,7 +50,7 @@ export function HowItWorks() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-rust uppercase">
+          <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
             Our Process
           </span>
           <h2 className="font-display text-3xl leading-tight font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
@@ -67,7 +67,7 @@ export function HowItWorks() {
             {steps.map(({ id, title, desc, icon: Icon }) => (
               <div key={id} className="min-w-[80%] snap-start rounded-2xl border border-white/10 bg-white/5 p-5">
                 <div className="mb-4 flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rust/20 text-rust">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rust/20 text-accent">
                     <Icon size={20} />
                   </div>
                   <span className="text-xs font-medium text-white/40">{id}/5</span>
@@ -90,7 +90,7 @@ export function HowItWorks() {
               className="group rounded-2xl border border-white/8 bg-white/[0.04] p-6 transition-all hover:border-white/15 hover:bg-white/[0.07]"
             >
               <div className="mb-4 flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-rust/18 text-rust transition-transform group-hover:scale-105">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-rust/18 text-accent transition-transform group-hover:scale-105">
                   <Icon size={22} />
                 </div>
                 <span className="text-xs font-medium text-white/35">Step {id}</span>
@@ -104,14 +104,15 @@ export function HowItWorks() {
         <div className="mt-10 text-center">
           <Link
             href="/products/cabro"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-rust transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-white"
           >
             View cabro options <ArrowRight size={15} />
           </Link>
         </div>
       </div>
-      {/* ends on Who We Are's bg-sand/40 over cream, so there's no seam */}
-      <div className="pointer-events-none absolute right-0 bottom-0 left-0 h-16 bg-linear-to-b from-transparent to-[#f3ece1]" />
+      {/* ends on Who We Are's bg-sand/40 over cream, so there's no seam. In dark mode the two
+          sections are already within a shade of each other, and this band keeps the light palette */}
+      <div className="pointer-events-none absolute right-0 bottom-0 left-0 h-16 bg-linear-to-b from-transparent to-linen dark:hidden" />
     </section>
   );
 }

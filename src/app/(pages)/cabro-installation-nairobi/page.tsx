@@ -74,7 +74,7 @@ const crumbs = breadcrumbList([
 
 export default function CabroInstallationPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#f3ece1] to-white">
+    <main className="min-h-screen bg-gradient-to-b from-linen to-surface">
       <JsonLd data={serviceData} />
       <JsonLd data={crumbs} />
 
@@ -82,15 +82,15 @@ export default function CabroInstallationPage() {
         {/* HEADER */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#3d4246]">
+            <span className="inline-flex items-center gap-2 rounded-full border bg-surface/80 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] uppercase text-copy">
               <span className="h-2 w-2 rounded-full bg-rust" />
               Installation service
             </span>
-            <h1 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
+            <h1 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight">
               Cabro installation in{" "}
-              <span className="text-[#ad4527]">Nairobi &amp; Kiambu</span>
+              <span className="text-accent-deep">Nairobi &amp; Kiambu</span>
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#3d4246] leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-copy leading-relaxed">
               We install the cabro blocks we manufacture — one team responsible
               for the blocks, the base and the finish. Our installers work
               across {SITE.serviceAreas.join(", ")} and nearby areas, on
@@ -107,9 +107,9 @@ export default function CabroInstallationPage() {
               </Link>
               <a
                 href={`tel:${SITE.phone}`}
-                className="inline-flex items-center gap-2 rounded-full border border-[#d3c8b6] bg-white px-6 py-3 text-sm font-semibold text-[#2c3134] transition hover:bg-[#f3ece1]"
+                className="inline-flex items-center gap-2 rounded-full border border-dune bg-surface px-6 py-3 text-sm font-semibold text-ink-soft transition hover:bg-linen"
               >
-                <PhoneCall className="h-4 w-4 text-[#ad4527]" />
+                <PhoneCall className="h-4 w-4 text-accent-deep" />
                 {SITE.phoneDisplay}
               </a>
             </div>
@@ -129,10 +129,10 @@ export default function CabroInstallationPage() {
 
         {/* PROCESS */}
         <div className="mt-16">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
             How a proper cabro installation is done
           </h2>
-          <p className="mt-3 max-w-3xl text-sm sm:text-base text-[#3d4246] leading-relaxed">
+          <p className="mt-3 max-w-3xl text-sm sm:text-base text-copy leading-relaxed">
             Cabro rarely fails because of the blocks — it fails because of the
             base under them. This is the sequence our teams follow on every
             job:
@@ -141,15 +141,15 @@ export default function CabroInstallationPage() {
             {installationSteps.map((item, i) => (
               <li
                 key={item.step}
-                className="rounded-2xl border border-sand bg-white p-5 sm:p-6"
+                className="rounded-2xl border border-sand bg-surface p-5 sm:p-6"
               >
-                <span className="text-3xl font-bold text-rust/70">
+                <span className="text-3xl font-bold text-accent/70">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="font-display mt-2 text-base sm:text-lg font-bold text-charcoal">
+                <h3 className="font-display mt-2 text-base sm:text-lg font-bold text-ink">
                   {item.step}
                 </h3>
-                <p className="mt-2 text-sm text-[#3d4246] leading-relaxed">
+                <p className="mt-2 text-sm text-copy leading-relaxed">
                   {item.detail}
                 </p>
               </li>
@@ -194,11 +194,11 @@ export default function CabroInstallationPage() {
 
         {/* SUPPORTING LINKS */}
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="rounded-2xl border border-sand bg-white p-6 sm:p-8">
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-charcoal">
+          <div className="rounded-2xl border border-sand bg-surface p-6 sm:p-8">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-ink">
               Choosing blocks for your installation
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
               The right thickness depends on what will drive on the surface —
               60mm for cars and compounds, 80mm for lorries and busy parking.
               Pattern and colour then set the look of the finished job.
@@ -212,9 +212,9 @@ export default function CabroInstallationPage() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-2 font-medium text-[#3d4246] hover:text-[#ad4527]"
+                    className="group inline-flex items-center gap-2 font-medium text-copy hover:text-accent-deep"
                   >
-                    <ArrowRight className="h-3.5 w-3.5 text-rust transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
                     {link.label}
                   </Link>
                 </li>
@@ -222,31 +222,31 @@ export default function CabroInstallationPage() {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-sand bg-white p-6 sm:p-8">
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-charcoal">
+          <div className="rounded-2xl border border-sand bg-surface p-6 sm:p-8">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-ink">
               What installation costs depend on
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
               Installed price is driven by area size, ground condition, block
               choice, kerbs and drainage, and distance from our Kiambu yard.
               We quote after understanding your site — see{" "}
               <Link
                 href="/cabro-blocks-prices-kenya"
-                className="font-semibold text-[#ad4527] hover:underline"
+                className="font-semibold text-accent-deep hover:underline"
               >
                 what determines cabro prices in Kenya
               </Link>{" "}
               for the full breakdown, or look through{" "}
               <Link
                 href="/projects"
-                className="font-semibold text-[#ad4527] hover:underline"
+                className="font-semibold text-accent-deep hover:underline"
               >
                 completed cabro projects
               </Link>
               .
             </p>
-            <p className="mt-4 flex items-start gap-2 text-sm text-[#4f5356]">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ad4527]" />
+            <p className="mt-4 flex items-start gap-2 text-sm text-copy-muted">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep" />
               Based on Githunguri Road, Kiambu — site visits are scheduled in
               advance during working hours (Mon–Sat).
             </p>

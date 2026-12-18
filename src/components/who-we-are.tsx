@@ -53,7 +53,7 @@ export function WhoWeAre() {
     <section className="bg-sand/40 py-16 lg:py-24">
       <div className="shell grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
         <div>
-          <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-rust uppercase">
+          <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
             Who We Are
           </span>
           <h2 className="font-display text-3xl leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl">
@@ -89,8 +89,8 @@ export function WhoWeAre() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent p-5">
-                <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-charcoal">
-                  <CheckCircle2 size={13} className="text-rust" />
+                <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-3 py-1 text-xs font-semibold text-ink">
+                  <CheckCircle2 size={13} className="text-accent" />
                   Product range
                 </div>
                 <p className="text-base font-semibold text-white">Cabro for different site uses</p>
@@ -99,7 +99,7 @@ export function WhoWeAre() {
             </div>
           </motion.div>
 
-          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-sand bg-white p-2">
+          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-sand bg-surface p-2">
             {tabs.map((tab) => {
               const isActive = tab.id === active;
               const Icon = tab.icon;
@@ -114,7 +114,7 @@ export function WhoWeAre() {
                   <div className="flex items-center gap-2">
                     <div
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                        isActive ? "bg-white text-rust" : "bg-cream text-grey"
+                        isActive ? "bg-surface text-accent" : "bg-cream text-grey"
                       }`}
                     >
                       <Icon size={15} />
@@ -131,7 +131,7 @@ export function WhoWeAre() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="rounded-2xl border border-sand bg-white p-5"
+            className="rounded-2xl border border-sand bg-surface p-5"
           >
             <h3 className="font-display text-lg font-bold">{current.title}</h3>
             <p className="mt-3 text-sm leading-7 text-slate">{current.body}</p>

@@ -19,14 +19,17 @@ import {
 } from "lucide-react";
 
 // ── Brand tokens ──────────────────────────────────────────────────
+// The light-section colours are theme variables, so they follow the dark-mode toggle.
+// AMBER_DARK stays a hex: it takes alpha suffixes for the tints; text uses AMBER_TEXT.
 const AMBER = "#c1502e";
 const AMBER_DARK = "#ad4527";
-const DARK = "#1f2326";
+const AMBER_TEXT = "var(--accent-deep)";
+const DARK = "var(--ink)";
 const DARK_SOFT = "#1f2326";
-const MUTED = "#4f5356";
-const LIGHT_BG = "#faf7f2";
-const SURFACE = "#FFFFFF";
-const BORDER = "rgba(15,23,42,0.08)";
+const MUTED = "var(--copy-muted)";
+const LIGHT_BG = "var(--cream)";
+const SURFACE = "var(--surface)";
+const BORDER = "color-mix(in srgb, var(--ink) 9%, transparent)";
 
 // ── Images ────────────────────────────────────────────────────────
 const HERO_IMAGE = "/images/products/culverts/culvert-pipes-stacked-yard.jpeg";
@@ -115,7 +118,7 @@ const FONT_STYLE = `
     align-items: center;
     gap: 8px;
     border: 1px solid ${AMBER_DARK}2A;
-    color: ${AMBER_DARK};
+    color: ${AMBER_TEXT};
     background: linear-gradient(180deg, ${AMBER_DARK}12 0%, ${AMBER_DARK}08 100%);
     border-radius: 999px;
     padding: 7px 14px;
@@ -187,7 +190,7 @@ const FONT_STYLE = `
   .btn-light-outline:hover {
     background: ${LIGHT_BG};
     transform: translateY(-2px);
-    border-color: rgba(15,23,42,0.14);
+    border-color: color-mix(in srgb, var(--ink) 15%, transparent);
   }
 
   .light-card {
@@ -198,7 +201,7 @@ const FONT_STYLE = `
   }
 
   .soft-panel {
-    background: linear-gradient(180deg, #ffffff 0%, #faf7f2 100%);
+    background: linear-gradient(180deg, ${SURFACE} 0%, ${LIGHT_BG} 100%);
     border: 1px solid ${BORDER};
     border-radius: 24px;
     box-shadow: 0 16px 40px rgba(15,23,42,0.05);
@@ -209,7 +212,7 @@ const FONT_STYLE = `
     overflow: hidden;
     border-radius: 24px;
     border: 1px solid ${BORDER};
-    background: linear-gradient(180deg, #ffffff 0%, #faf7f2 100%);
+    background: linear-gradient(180deg, ${SURFACE} 0%, ${LIGHT_BG} 100%);
     box-shadow: 0 14px 38px rgba(15,23,42,0.06);
   }
 
@@ -273,7 +276,7 @@ function SectionTag({
       />
       <span
         className="culvert-body text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase"
-        style={{ color: dark ? AMBER : AMBER_DARK }}
+        style={{ color: dark ? AMBER : AMBER_TEXT }}
       >
         {children}
       </span>
@@ -288,25 +291,25 @@ const PIPE_END =
 
 function Hero() {
   return (
-    <section className="border-b border-sand bg-[#f3ece1]">
+    <section className="border-b border-sand bg-linen">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 md:pt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-16 lg:px-8 lg:pb-20">
         <div className="flex flex-col">
           <nav aria-label="Breadcrumb" className="text-sm text-slate">
-            <Link href="/products" className="transition hover:text-charcoal">
+            <Link href="/products" className="transition hover:text-ink">
               Products
             </Link>
-            <span aria-hidden className="mx-2 text-charcoal/30">/</span>
-            <span aria-current="page" className="font-medium text-charcoal">
+            <span aria-hidden className="mx-2 text-ink/30">/</span>
+            <span aria-current="page" className="font-medium text-ink">
               Culverts
             </span>
           </nav>
 
-          <h1 className="font-display mt-6 text-[2.5rem] font-extrabold leading-[1.02] tracking-tight text-charcoal sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="font-display mt-6 text-[2.5rem] font-extrabold leading-[1.02] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
             Reinforced concrete culverts,{" "}
-            <span className="text-[#ad4527]">cast at our Kiambu yard</span>
+            <span className="text-accent-deep">cast at our Kiambu yard</span>
           </h1>
 
-          <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-[#3d4246] sm:text-lg">
+          <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-copy sm:text-lg">
             Precast culvert pipes for stormwater drains, road crossings and driveway entrances. Tell us the
             diameter, how many pieces and where the site is, and we&apos;ll quote supply and delivery.
           </p>
@@ -325,7 +328,7 @@ function Hero() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-charcoal/20 bg-white/60 px-5 py-3.5 text-sm font-semibold text-charcoal transition hover:border-charcoal/40 hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-surface/60 px-5 py-3.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-surface"
             >
               <MessageCircle className="h-4 w-4 text-[#1a9e4b]" />
               Check stock on WhatsApp
@@ -334,11 +337,11 @@ function Hero() {
 
           {/* Sits at the foot of the column on desktop, level with the bottom of the photo */}
           <div className="mt-12 lg:mt-auto lg:pt-12">
-            <div className="flex items-baseline justify-between gap-4 border-t border-charcoal/10 pt-6">
+            <div className="flex items-baseline justify-between gap-4 border-t border-ink/10 pt-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate">
                 Diameters, drawn to scale
               </p>
-              <a href="#sizes" className="text-sm font-semibold text-[#ad4527] hover:underline">
+              <a href="#sizes" className="text-sm font-semibold text-accent-deep hover:underline">
                 Compare sizes
               </a>
             </div>
@@ -353,7 +356,7 @@ function Hero() {
                     className="block size-[calc(var(--mm)*0.15px)] rounded-full shadow-[0_8px_14px_-8px_rgba(31,35,38,0.55)] sm:size-[calc(var(--mm)*0.19px)]"
                     style={{ "--mm": Number.parseInt(item.size, 10), background: PIPE_END } as CSSProperties}
                   />
-                  <p className="font-display mt-3 text-base font-bold text-charcoal">{item.size}</p>
+                  <p className="font-display mt-3 text-base font-bold text-ink">{item.size}</p>
                   <p className="text-xs text-slate">{item.use}</p>
                 </li>
               ))}
@@ -385,7 +388,7 @@ function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.7, ease: "easeOut" }}
-            className="absolute -left-10 bottom-12 hidden w-36 overflow-hidden rounded-2xl border-4 border-[#f3ece1] shadow-xl lg:block xl:-left-10 xl:w-44"
+            className="absolute -left-10 bottom-12 hidden w-36 overflow-hidden rounded-2xl border-4 border-linen shadow-xl lg:block xl:-left-10 xl:w-44"
           >
             <div className="relative aspect-square">
               <Image
@@ -457,7 +460,7 @@ function ProductOverview() {
             >
               Made for drainage performance,
               <br />
-              <span style={{ color: AMBER_DARK }}>site access and durable installation</span>
+              <span style={{ color: AMBER_TEXT }}>site access and durable installation</span>
             </motion.h2>
 
             <motion.p
@@ -481,7 +484,7 @@ function ProductOverview() {
                       className="h-9 w-9 rounded-xl flex items-center justify-center shrink-0"
                       style={{
                         background: `${AMBER_DARK}16`,
-                        color: AMBER_DARK,
+                        color: AMBER_TEXT,
                       }}
                     >
                       <CheckCircle2 size={16} />
@@ -540,7 +543,7 @@ function AvailableSizes() {
               >
                 Sizes currently
                 <br />
-                <span style={{ color: AMBER_DARK }}>ready for supply</span>
+                <span style={{ color: AMBER_TEXT }}>ready for supply</span>
               </h2>
             </div>
 
@@ -584,7 +587,7 @@ function AvailableSizes() {
 
                 <div
                   className="mt-6 pt-5 flex items-center justify-between border-t"
-                  style={{ borderColor: "rgba(15,23,42,0.08)" }}
+                  style={{ borderColor: BORDER }}
                 >
                   <p
                     className="culvert-body text-xs uppercase tracking-[0.18em] font-semibold"
@@ -592,7 +595,7 @@ function AvailableSizes() {
                   >
                     Diameter
                   </p>
-                  <p className="culvert-display text-2xl font-bold" style={{ color: AMBER_DARK }}>
+                  <p className="culvert-display text-2xl font-bold" style={{ color: AMBER_TEXT }}>
                     {item.size}
                   </p>
                 </div>
@@ -629,7 +632,7 @@ function PhotoGallery() {
               color: DARK,
             }}
           >
-            See our culverts <span style={{ color: AMBER_DARK }}>up close</span>
+            See our culverts <span style={{ color: AMBER_TEXT }}>up close</span>
           </motion.h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
@@ -713,7 +716,7 @@ function InstallationAndUse() {
               <div className="flex items-start gap-4">
                 <div
                   className="h-12 w-12 rounded-2xl flex items-center justify-center shrink-0"
-                  style={{ background: `${AMBER_DARK}16`, color: AMBER_DARK }}
+                  style={{ background: `${AMBER_DARK}16`, color: AMBER_TEXT }}
                 >
                   <ShieldCheck size={20} />
                 </div>
@@ -757,7 +760,7 @@ function InstallationAndUse() {
             >
               Where these culverts
               <br />
-              <span style={{ color: AMBER_DARK }}>work best in practice</span>
+              <span style={{ color: AMBER_TEXT }}>work best in practice</span>
             </motion.h2>
 
             <motion.p
@@ -808,7 +811,7 @@ function InstallationAndUse() {
 // ── CTA ───────────────────────────────────────────────────────────
 function CTA() {
   return (
-    <section style={{ background: DARK_SOFT }} className="py-16 sm:py-20 lg:py-24">
+    <section data-tone="dark" style={{ background: DARK_SOFT }} className="py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto px-5 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -884,7 +887,7 @@ function CTA() {
 export default function CulvertPage() {
   return (
     <MotionConfig reducedMotion="user">
-    <main className="overflow-x-hidden antialiased bg-white">
+    <main className="overflow-x-hidden antialiased bg-surface">
       <style>{FONT_STYLE}</style>
       <Hero />
       <ProductOverview />

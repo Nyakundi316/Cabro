@@ -11,23 +11,23 @@ const NEXT_STEPS = [
 
 export default function QuotePage() {
   return (
-    <div className="bg-[#f3ece1] pb-16 pt-10 md:pt-14">
+    <div className="bg-linen pb-16 pt-10 md:pt-14">
       <header className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ad4527]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-deep">
           Free quotation · no obligation
         </p>
-        <h1 className="font-display mt-3 text-3xl font-extrabold leading-[1.1] text-charcoal md:text-[2.6rem]">
+        <h1 className="font-display mt-3 text-3xl font-extrabold leading-[1.1] text-ink md:text-[2.6rem]">
           Get a free cabro quote
-          <span className="block text-[#ad4527]">in under a minute.</span>
+          <span className="block text-accent-deep">in under a minute.</span>
         </h1>
-        <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-[#4f5356]">
+        <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-copy-muted">
           Pick what you need, tell us where the site is and leave a number. It goes straight to our team&apos;s inbox
           and we call you back with a price.
         </p>
       </header>
 
       <div className="mx-auto mt-8 grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:gap-14">
-        <div className="rounded-2xl border border-sand bg-white p-5 shadow-sm sm:p-7">
+        <div className="rounded-2xl border border-sand bg-surface p-5 shadow-sm sm:p-7">
           <QuoteForm source="quote_page" />
         </div>
 
@@ -65,8 +65,8 @@ export default function QuotePage() {
             <h2 className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-slate">What happens next</h2>
             <ol className="mt-4 space-y-3.5">
               {NEXT_STEPS.map((step, index) => (
-                <li key={step} className="flex gap-3 text-sm leading-6 text-[#4f5356]">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rust/20 text-[11px] font-bold text-[#ad4527]">
+                <li key={step} className="flex gap-3 text-sm leading-6 text-copy-muted">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rust/20 text-[11px] font-bold text-accent-deep">
                     {index + 1}
                   </span>
                   {step}
@@ -79,7 +79,7 @@ export default function QuotePage() {
 
       <p className="mx-auto mt-12 max-w-6xl px-4 text-sm text-slate sm:px-6">
         Want to see our work first?{" "}
-        <Link href="/projects" className="font-medium text-[#ad4527] hover:underline">
+        <Link href="/projects" className="font-medium text-accent-deep hover:underline">
           Browse finished projects
         </Link>
       </p>

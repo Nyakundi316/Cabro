@@ -320,7 +320,7 @@ export default function PatternsPage() {
   }, [typeFilter, search]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f3ece1] to-white">
+    <div className="min-h-screen bg-gradient-to-b from-linen to-surface">
       {/* HERO (compact, professional) */}
       <section className="bg-[#181b1d] text-white border-b border-[#2c3134]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
@@ -377,12 +377,12 @@ export default function PatternsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 lg:space-y-8">
           {/* Top row: label + filters */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2 text-sm text-[#3d4246]">
-              <div className="p-1.5 rounded-full bg-white shadow-sm border border-sand">
-                <Award size={14} className="text-[#3d4246]" />
+            <div className="flex items-center gap-2 text-sm text-copy">
+              <div className="p-1.5 rounded-full bg-surface shadow-sm border border-sand">
+                <Award size={14} className="text-copy" />
               </div>
               <div className="flex flex-col">
-                <span className="font-semibold text-charcoal text-sm">
+                <span className="font-semibold text-ink text-sm">
                   Premium Concrete PM standard patterns
                 </span>
                 <span className="text-xs text-slate">
@@ -401,8 +401,8 @@ export default function PatternsPage() {
                     onClick={() => setTypeFilter(t.id as PatternType | "all")}
                     className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm border transition-colors whitespace-nowrap ${
                       active
-                        ? "bg-charcoal text-white border-charcoal shadow-sm"
-                        : "bg-white text-[#2c3134] border-sand hover:bg-[#f3ece1]"
+                        ? "bg-ink text-surface border-ink shadow-sm"
+                        : "bg-surface text-ink-soft border-sand hover:bg-linen"
                     }`}
                   >
                     <span
@@ -426,7 +426,7 @@ export default function PatternsPage() {
             {patterns.map((pattern) => (
               <article
                 key={pattern.id}
-                className="group bg-white rounded-2xl overflow-hidden border border-sand/90 shadow-[0_8px_25px_rgba(15,23,42,0.08)] hover:shadow-[0_16px_35px_rgba(15,23,42,0.15)] hover:border-[rgba(255,191,0,0.9)] transition-all duration-200"
+                className="group bg-surface rounded-2xl overflow-hidden border border-sand/90 shadow-[0_8px_25px_rgba(15,23,42,0.08)] hover:shadow-[0_16px_35px_rgba(15,23,42,0.15)] hover:border-[rgba(255,191,0,0.9)] transition-all duration-200"
               >
                 {/* IMAGE */}
                 <div className="relative h-44 sm:h-48">
@@ -449,7 +449,7 @@ export default function PatternsPage() {
                         {pattern.load} load
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-white/90 text-[10px] font-semibold tracking-wide text-charcoal">
+                    <span className="px-2.5 py-1 rounded-full bg-surface/90 text-[10px] font-semibold tracking-wide text-ink">
                       {pattern.use.toUpperCase()}
                     </span>
                   </div>
@@ -459,21 +459,21 @@ export default function PatternsPage() {
                 <div className="p-4 sm:p-5 space-y-3">
                   {/* Title */}
                   <header className="space-y-1">
-                    <h3 className="font-display text-sm sm:text-base font-semibold text-charcoal leading-snug">
+                    <h3 className="font-display text-sm sm:text-base font-semibold text-ink leading-snug">
                       {pattern.name}
                     </h3>
-                    <div className="flex flex-wrap gap-1.5 text-[11px] text-[#4f5356]">
-                      <span className="px-2 py-0.5 rounded-full bg-[#ede4d5]">
+                    <div className="flex flex-wrap gap-1.5 text-[11px] text-copy-muted">
+                      <span className="px-2 py-0.5 rounded-full bg-oat">
                         {pattern.type}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#ede4d5]">
+                      <span className="px-2 py-0.5 rounded-full bg-oat">
                         {pattern.use}
                       </span>
                     </div>
                   </header>
 
                   {/* 3 bullets max */}
-                  <ul className="space-y-1.5 text-xs text-[#3d4246]">
+                  <ul className="space-y-1.5 text-xs text-copy">
                     {pattern.features.slice(0, 3).map((f) => (
                       <li key={f} className="flex items-start gap-2">
                         <span
@@ -485,7 +485,7 @@ export default function PatternsPage() {
                     ))}
                   </ul>
 
-                  <Link href={`/quote?pattern=${encodeURIComponent(pattern.name)}`} className="w-full mt-2 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-charcoal border border-sand rounded-full py-2 hover:bg-[#f3ece1] transition-colors">
+                  <Link href={`/quote?pattern=${encodeURIComponent(pattern.name)}`} className="w-full mt-2 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-ink border border-sand rounded-full py-2 hover:bg-linen transition-colors">
                     Use this pattern for my project
                     <ArrowRight size={14} />
                   </Link>
@@ -494,7 +494,7 @@ export default function PatternsPage() {
             ))}
 
             {patterns.length === 0 && (
-              <div className="col-span-full text-center text-sm text-[#4f5356] py-10">
+              <div className="col-span-full text-center text-sm text-copy-muted py-10">
                 No patterns match your filters. Clear search or change type.
               </div>
             )}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Clock, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
-import { PaverMark, TikTokIcon } from "@/components/icons";
+import { BrandLogo } from "@/components/brand-logo";
+import { TikTokIcon } from "@/components/icons";
 import { SERVICE_AREAS } from "@/lib/locations";
 import { site, whatsappLink } from "@/site.config";
 
@@ -51,12 +52,8 @@ export function Footer() {
       <div className="shell pt-14 md:pt-20">
         <div className="flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-md">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold tracking-[-0.015em]"
-            >
-              <PaverMark className="h-[19px] w-[34px] text-rust" />
-              {site.name}
+            <Link href="/" className="inline-block">
+              <BrandLogo reversed className="h-8 w-auto sm:h-9" />
             </Link>
             <p className="mt-4 text-sm leading-6 text-white/55">
               Machine-made cabro blocks from our Kiambu yard, supplied and installed for homes, estates, commercial

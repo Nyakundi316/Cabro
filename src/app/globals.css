@@ -1,15 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* These stay put in both themes: charcoal bands, rust fills and photo shading are dark either way */
 @theme {
   --color-charcoal: #1f2326;
   --color-rust: #c1502e;
   /* rust for small text on charcoal or the dark nav: plain rust is only 2.4:1 there */
   --color-rust-light: #ec8c6b;
-  --color-sand: #e8dcc8;
-  --color-cream: #faf7f2;
-  --color-grey: #8a8d8f;
-  /* grey darkened for small text on cream: #8a8d8f is only 3.1:1 there */
-  --color-slate: #5f6264;
   --color-whatsapp: #25d366;
   --color-whatsapp-ink: #111b21;
 
@@ -19,9 +17,37 @@
     from {
       opacity: 0;
     }
-  }}
+  }
 
+  /* the partner marquee: two equal reels each slide their own width, so the loop is seamless */
+  --animate-marquee: marquee 16s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+/* The paper palette turns over in dark mode. Utilities read the raw properties set below, so any
+   block that redeclares them (see the dark-island list) hands its contents a different palette. */
 @theme inline {
+  --color-cream: var(--cream);
+  --color-surface: var(--surface);
+  --color-linen: var(--linen);
+  --color-oat: var(--oat);
+  --color-sand: var(--sand);
+  --color-dune: var(--dune);
+  --color-blush: var(--blush);
+  --color-peach: var(--peach);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-copy: var(--copy);
+  --color-copy-muted: var(--copy-muted);
+  --color-slate: var(--slate);
+  --color-grey: var(--grey);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+
   --font-display: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-instrument), "Segoe UI", Arial, sans-serif;
 }
@@ -34,13 +60,88 @@
 }
 
 @layer base {
+  /* Light palette. Dark mode keeps it inside anything that is already dark in light mode (charcoal
+     bands, black overlays, the two near-black modals, the footer), so those render exactly as before.
+     data-tone="dark" opts in anything else, like text laid straight over a photo. */
+  :root,
+  [data-theme="dark"]
+    :is(
+      footer,
+      [class~="bg-charcoal"],
+      [class~="bg-charcoal/80"],
+      [class~="bg-charcoal/70"],
+      [class~="bg-black"],
+      [class~="bg-black/85"],
+      [class~="bg-black/80"],
+      [class~="bg-black/70"],
+      [class~="bg-black/60"],
+      [class~="bg-black/55"],
+      [class~="bg-black/40"],
+      [class~="bg-[#1d2022]"],
+      [class~="bg-[#181b1d]"],
+      [data-tone="dark"]
+    ) {
+    color-scheme: light;
+    --cream: #faf7f2;
+    --surface: #fff;
+    --linen: #f3ece1;
+    --oat: #ede4d5;
+    --sand: #e8dcc8;
+    --dune: #d3c8b6;
+    --blush: #fbefe9;
+    --peach: #f6dccf;
+    --ink: #1f2326;
+    --ink-soft: #2c3134;
+    --copy: #3d4246;
+    --copy-muted: #4f5356;
+    /* grey darkened for small text on cream: #8a8d8f is only 3.1:1 there */
+    --slate: #5f6264;
+    --grey: #8a8d8f;
+    --accent: #c1502e;
+    /* rust darkened for small text on cream */
+    --accent-deep: #ad4527;
+    --glass-rim: rgb(255 255 255 / 0.6);
+    --glass-lift: rgb(255 255 255 / 0.9);
+    --glass-glow: rgb(255 255 255 / 0.28);
+    --glass-edge: rgb(255 255 255 / 0.35);
+    --glass-dip: rgb(31 35 38 / 0.16);
+    --glass-shine: rgb(255 255 255 / 0.7);
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --cream: #141618;
+    --surface: #1c1f22;
+    --linen: #1a1d1f;
+    --oat: #25292c;
+    --sand: #30353a;
+    --dune: #3f4549;
+    --blush: #2a1e1a;
+    --peach: #3d2820;
+    --ink: #f0ece6;
+    --ink-soft: #e0dbd3;
+    --copy: #c8c4bd;
+    --copy-muted: #ada9a2;
+    --slate: #9fa2a5;
+    --grey: #7d8184;
+    --accent: #e9825f;
+    --accent-deep: #ef9373;
+    /* the white rim and shine would read as frosted milk on dark glass */
+    --glass-rim: rgb(255 255 255 / 0.14);
+    --glass-lift: rgb(255 255 255 / 0.22);
+    --glass-glow: rgb(255 255 255 / 0.05);
+    --glass-edge: rgb(255 255 255 / 0.08);
+    --glass-dip: rgb(0 0 0 / 0.35);
+    --glass-shine: rgb(255 255 255 / 0.1);
+  }
+
   html {
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background: var(--color-cream);
-    color: var(--color-charcoal);
+    background: var(--cream);
+    color: var(--ink);
     font-family: var(--font-sans);
   }
 
@@ -76,15 +177,15 @@
   .water {
     position: relative;
     isolation: isolate;
-    border: 1px solid rgb(255 255 255 / 0.6);
+    border: 1px solid var(--glass-rim);
     -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.08);
     backdrop-filter: blur(14px) saturate(1.8) brightness(1.08);
     /* rim light on top, a darker curve inside the bottom edge so it reads as a drop even on cream */
     box-shadow:
-      inset 0 1px 1px rgb(255 255 255 / 0.9),
-      inset 0 -7px 12px -7px rgb(31 35 38 / 0.16),
-      inset 0 -3px 8px rgb(255 255 255 / 0.28),
-      inset 0 0 0 0.5px rgb(255 255 255 / 0.35),
+      inset 0 1px 1px var(--glass-lift),
+      inset 0 -7px 12px -7px var(--glass-dip),
+      inset 0 -3px 8px var(--glass-glow),
+      inset 0 0 0 0.5px var(--glass-edge),
       0 10px 26px -12px rgb(0 0 0 / 0.5);
   }
 
@@ -94,7 +195,7 @@
     inset: 1px;
     z-index: -1;
     border-radius: inherit;
-    background: radial-gradient(120% 75% at 28% 0%, rgb(255 255 255 / 0.7), transparent 58%);
+    background: radial-gradient(120% 75% at 28% 0%, var(--glass-shine), transparent 58%);
     pointer-events: none;
   }
 }

@@ -111,7 +111,7 @@ const crumbs = breadcrumbList([
 
 export default function CabroPricesPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#f3ece1] to-white">
+    <main className="min-h-screen bg-gradient-to-b from-linen to-surface">
       <JsonLd data={crumbs} />
       <JsonLd data={faqPage(priceFaqs)} />
 
@@ -119,40 +119,40 @@ export default function CabroPricesPage() {
         {/* HEADER */}
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#3d4246]">
+            <span className="inline-flex items-center gap-2 rounded-full border bg-surface/80 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] uppercase text-copy">
               <span className="h-2 w-2 rounded-full bg-rust" />
               Price list &amp; calculator
             </span>
-            <h1 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
+            <h1 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight">
               Cabro blocks prices in Kenya,{" "}
-              <span className="text-[#ad4527]">per square metre</span>
+              <span className="text-accent-deep">per square metre</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base sm:text-lg text-[#3d4246] leading-relaxed">
+            <p className="mt-4 max-w-2xl text-base sm:text-lg text-copy leading-relaxed">
               Every block we make, priced per m² straight from our catalogue. Measure your area, pick a block and
               the calculator does the maths. Then send the estimate to us and we&apos;ll add delivery or
               installation for your site.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-sand bg-white/70 p-5">
+          <div className="rounded-2xl border border-sand bg-surface/70 p-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate">At a glance</p>
-            <ul className="mt-3 divide-y divide-[#ede4d5] text-sm">
+            <ul className="mt-3 divide-y divide-oat text-sm">
               {ordinaryPrices.map((block) => (
                 <li key={block.id} className="flex items-baseline justify-between gap-4 py-2">
-                  <span className="text-[#3d4246]">Ordinary cabro, {block.thicknessMm}mm</span>
-                  <span className="font-semibold tabular-nums text-charcoal">{kes(block.pricePerM2)}</span>
+                  <span className="text-copy">Ordinary cabro, {block.thicknessMm}mm</span>
+                  <span className="font-semibold tabular-nums text-ink">{kes(block.pricePerM2)}</span>
                 </li>
               ))}
               <li className="flex items-baseline justify-between gap-4 py-2">
-                <span className="text-[#3d4246]">3D paving blocks, 60mm</span>
-                <span className="font-semibold tabular-nums text-charcoal">
+                <span className="text-copy">3D paving blocks, 60mm</span>
+                <span className="font-semibold tabular-nums text-ink">
                   {kes(PRICE_RANGE.threeDFrom)}–{PRICE_RANGE.threeDTo.toLocaleString("en-KE")}
                 </span>
               </li>
             </ul>
             <a
               href="#calculator"
-              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#ad4527] hover:underline"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-deep hover:underline"
             >
               Price your area
               <ArrowDown className="h-3.5 w-3.5" />
@@ -164,13 +164,13 @@ export default function CabroPricesPage() {
         <section
           id="calculator"
           aria-labelledby="calculator-heading"
-          className="mt-12 scroll-mt-28 rounded-3xl border border-sand bg-[#fbf8f3] p-5 sm:p-8 lg:p-10"
+          className="mt-12 scroll-mt-28 rounded-3xl border border-sand bg-[#fbf8f3] dark:bg-surface p-5 sm:p-8 lg:p-10"
         >
           <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
-            <h2 id="calculator-heading" className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+            <h2 id="calculator-heading" className="font-display text-2xl sm:text-3xl font-bold text-ink">
               Cabro price calculator
             </h2>
-            <p className="max-w-sm text-sm text-[#4f5356]">
+            <p className="max-w-sm text-sm text-copy-muted">
               Prices are KES per m² for the blocks. Not sure of your area? Measure length and width in metres.
             </p>
           </div>
@@ -180,24 +180,24 @@ export default function CabroPricesPage() {
         {/* BEYOND THE BLOCK PRICE */}
         <div className="mt-16 grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12">
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
               What the price list doesn&apos;t cover
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
               The calculator prices your blocks. A finished surface also depends on getting them to site and
               building what sits underneath. These are the parts we quote once we know your site.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {beyondTheBlocks.map((item) => (
-              <div key={item.factor} className="rounded-2xl border border-sand bg-white p-5">
+              <div key={item.factor} className="rounded-2xl border border-sand bg-surface p-5">
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-rust/15">
-                    <item.icon className="h-4.5 w-4.5 text-[#ad4527]" />
+                    <item.icon className="h-4.5 w-4.5 text-accent-deep" />
                   </span>
-                  <h3 className="font-display text-base font-bold text-charcoal">{item.factor}</h3>
+                  <h3 className="font-display text-base font-bold text-ink">{item.factor}</h3>
                 </div>
-                <p className="mt-3 text-sm text-[#3d4246] leading-relaxed">{item.explain}</p>
+                <p className="mt-3 text-sm text-copy leading-relaxed">{item.explain}</p>
               </div>
             ))}
           </div>
@@ -215,10 +215,10 @@ export default function CabroPricesPage() {
             />
           </div>
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
               Budget for the whole job, not just the blocks
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
               A common mistake is comparing block prices alone. The base preparation, kerbs and drainage are what
               make a cabro surface last, and skimping there means re-doing the work within a few seasons. When you
               compare quotes, check what each one includes: excavation, base material, compaction, edge restraints
@@ -234,9 +234,9 @@ export default function CabroPricesPage() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-2 font-medium text-[#3d4246] hover:text-[#ad4527]"
+                    className="group inline-flex items-center gap-2 font-medium text-copy hover:text-accent-deep"
                   >
-                    <ArrowRight className="h-3.5 w-3.5 text-rust transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
                     {link.label}
                   </Link>
                 </li>
@@ -247,20 +247,20 @@ export default function CabroPricesPage() {
 
         {/* FAQ */}
         <div className="mt-14 max-w-3xl">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
             Pricing questions we hear often
           </h2>
           <div className="mt-5 space-y-3">
             {priceFaqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-2xl border border-sand bg-white px-5 py-4"
+                className="group rounded-2xl border border-sand bg-surface px-5 py-4"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm sm:text-base font-semibold text-charcoal">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm sm:text-base font-semibold text-ink">
                   {faq.question}
                   <ChevronDown className="h-4 w-4 shrink-0 text-slate transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
                   {faq.answer}
                 </p>
               </details>
@@ -294,7 +294,7 @@ export default function CabroPricesPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
           >
-            <MessageCircle className="h-4 w-4 text-rust" />
+            <MessageCircle className="h-4 w-4 text-accent" />
             WhatsApp for pricing
           </a>
         </div>

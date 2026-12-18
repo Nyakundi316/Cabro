@@ -216,13 +216,13 @@ export function WhyChoose() {
       <div className="shell">
         <div className="mb-14 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-16">
           <div>
-            <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-rust uppercase">
+            <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
               Why {site.name}
             </span>
             <h2 className="font-display text-3xl leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl lg:text-[2.75rem]">
               Why the finish actually lasts
             </h2>
-            <p className="mt-4 max-w-lg text-base leading-7 text-charcoal/75">
+            <p className="mt-4 max-w-lg text-base leading-7 text-ink/75">
               A badly laid driveway starts cracking within two rainy seasons. Wrong base depth, no edge restraints —
               it&apos;s expensive to fix.
             </p>
@@ -253,7 +253,7 @@ export function WhyChoose() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-sand bg-white p-5 sm:p-8">
+        <div className="rounded-3xl border border-sand bg-surface p-5 sm:p-8">
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rust text-white">
@@ -263,7 +263,7 @@ export function WhyChoose() {
                 <h3 className="font-display text-xl font-bold">Featured patterns</h3>
                 <p className="text-sm text-slate">
                   {products.length} featured ·{" "}
-                  <Link href="/patterns" className="font-medium text-rust hover:underline">
+                  <Link href="/patterns" className="font-medium text-accent hover:underline">
                     see the full catalogue
                   </Link>
                 </p>
@@ -283,7 +283,7 @@ export function WhyChoose() {
                 className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-all ${
                   activeCategory === f.id
                     ? "bg-rust text-white shadow-md"
-                    : "border border-sand bg-white text-charcoal/85 hover:border-grey/60"
+                    : "border border-sand bg-surface text-ink/85 hover:border-grey/60"
                 }`}
               >
                 {f.label}
@@ -305,7 +305,7 @@ export function WhyChoose() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.2, delay: i * 0.02 }}
                   onClick={() => setPreviewProduct(product)}
-                  className="group relative overflow-hidden rounded-2xl border border-sand bg-white text-left transition-shadow hover:shadow-lg"
+                  className="group relative overflow-hidden rounded-2xl border border-sand bg-surface text-left transition-shadow hover:shadow-lg"
                 >
                   <div className="relative h-32 sm:h-36 md:h-40">
                     <Image
@@ -343,7 +343,7 @@ export function WhyChoose() {
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
-              className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+              className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-surface shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -371,28 +371,28 @@ export function WhyChoose() {
                 </div>
 
                 <div className="p-6 md:p-8">
-                  <span className="text-[11px] font-semibold tracking-wider text-rust uppercase">Cabro Pattern</span>
+                  <span className="text-[11px] font-semibold tracking-wider text-accent uppercase">Cabro Pattern</span>
                   <h3 className="mt-1 font-display text-2xl font-extrabold tracking-[-0.01em]">
                     {previewProduct.name}
                   </h3>
                   <p className="mt-1 text-sm text-slate">Color: {previewProduct.colorLabel}</p>
 
-                  <p className="mt-4 text-sm leading-6 text-charcoal/75">{previewProduct.description}</p>
+                  <p className="mt-4 text-sm leading-6 text-ink/75">{previewProduct.description}</p>
 
                   <div className="mt-5 space-y-3">
                     <div>
                       <p className="text-xs font-semibold tracking-wide text-grey uppercase">Best For</p>
-                      <p className="mt-0.5 text-sm text-charcoal/85">{previewProduct.bestFor}</p>
+                      <p className="mt-0.5 text-sm text-ink/85">{previewProduct.bestFor}</p>
                     </div>
                     <div>
                       <p className="text-xs font-semibold tracking-wide text-grey uppercase">Why This Pattern?</p>
-                      <p className="mt-0.5 text-sm leading-6 text-charcoal/85">{previewProduct.reason}</p>
+                      <p className="mt-0.5 text-sm leading-6 text-ink/85">{previewProduct.reason}</p>
                     </div>
                   </div>
 
                   <button
                     onClick={() => setPreviewProduct(null)}
-                    className="mt-6 w-full rounded-xl border border-sand py-2.5 text-sm font-medium text-charcoal/85 transition hover:bg-cream"
+                    className="mt-6 w-full rounded-xl border border-sand py-2.5 text-sm font-medium text-ink/85 transition hover:bg-cream"
                   >
                     Close
                   </button>

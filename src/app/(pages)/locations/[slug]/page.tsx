@@ -37,7 +37,7 @@ export default async function ServiceAreaPage({ params }: Props) {
     { question: "How do I get an accurate quotation?", answer: "Send a location pin, approximate square metres, expected vehicle traffic and site photos. Block prices per square metre are on our price list. Delivery and installation are priced once the location, access and site requirements are confirmed." },
   ];
   return (
-    <main className="min-h-screen bg-white text-charcoal">
+    <main className="min-h-screen bg-surface text-ink">
       <JsonLd data={serviceSchema({ name: `Cabro paving in ${area.name}`, description: area.intro, path, areaServed: area.name })} />
       <JsonLd data={breadcrumbList([{ name: "Home", path: "/" }, { name: "Service Areas", path: "/services" }, { name: area.name, path }])} />
       <JsonLd data={faqPage(faqs)} />
@@ -53,10 +53,10 @@ export default async function ServiceAreaPage({ params }: Props) {
         </div>
       </section>
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div><h2 className="font-display text-2xl font-bold">Planning paving work in {area.name}</h2><p className="mt-4 leading-7 text-[#4f5356]">{area.planning}</p><p className="mt-4 rounded-2xl bg-[#f3ece1] p-5 text-sm leading-6 text-[#3d4246]">{area.accessNote}</p></div>
-        <div><h2 className="font-display text-2xl font-bold">Common project needs</h2><ul className="mt-5 space-y-3">{area.commonUses.map((use) => <li key={use} className="flex gap-3 text-[#3d4246]"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#ad4527]" />{use}</li>)}</ul><Link href="/guides/60mm-vs-80mm-cabro" className="mt-6 inline-flex items-center gap-2 font-semibold text-[#ad4527]">Compare 60mm and 80mm cabro <ArrowRight size={16} /></Link></div>
+        <div><h2 className="font-display text-2xl font-bold">Planning paving work in {area.name}</h2><p className="mt-4 leading-7 text-copy-muted">{area.planning}</p><p className="mt-4 rounded-2xl bg-linen p-5 text-sm leading-6 text-copy">{area.accessNote}</p></div>
+        <div><h2 className="font-display text-2xl font-bold">Common project needs</h2><ul className="mt-5 space-y-3">{area.commonUses.map((use) => <li key={use} className="flex gap-3 text-copy"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent-deep" />{use}</li>)}</ul><Link href="/guides/60mm-vs-80mm-cabro" className="mt-6 inline-flex items-center gap-2 font-semibold text-accent-deep">Compare 60mm and 80mm cabro <ArrowRight size={16} /></Link></div>
       </section>
-      <section className="bg-[#f3ece1] py-14"><div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"><h2 className="font-display text-2xl font-bold">Questions about cabro paving in {area.name}</h2><div className="mt-6 grid gap-4 lg:grid-cols-3">{faqs.map((faq) => <article key={faq.question} className="rounded-2xl border border-sand bg-white p-5"><h3 className="font-display font-bold">{faq.question}</h3><p className="mt-2 text-sm leading-6 text-[#4f5356]">{faq.answer}</p></article>)}</div><a href={whatsappLink(`Hello Nairobi Cabros, I need a quotation for a project in ${area.name}. My approximate area is ____ m2.`)} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-white"><MessageCircle size={17} /> WhatsApp project details</a></div></section>
+      <section className="bg-linen py-14"><div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"><h2 className="font-display text-2xl font-bold">Questions about cabro paving in {area.name}</h2><div className="mt-6 grid gap-4 lg:grid-cols-3">{faqs.map((faq) => <article key={faq.question} className="rounded-2xl border border-sand bg-surface p-5"><h3 className="font-display font-bold">{faq.question}</h3><p className="mt-2 text-sm leading-6 text-copy-muted">{faq.answer}</p></article>)}</div><a href={whatsappLink(`Hello Nairobi Cabros, I need a quotation for a project in ${area.name}. My approximate area is ____ m2.`)} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-surface"><MessageCircle size={17} /> WhatsApp project details</a></div></section>
     </main>
   );
 }

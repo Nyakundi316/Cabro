@@ -25,6 +25,7 @@ import {
 
 const BRAND = "#c1502e";
 const BRAND_LIGHT = "#ec8c6b"; // rust-light: this accent sits on the dark hero
+const BRAND_TEXT = "var(--accent)"; // rust as text on the page, lightened in dark mode
 
 type ProductCard = {
   id: string;
@@ -190,7 +191,7 @@ export default function ProductsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#f3ece1] to-white">
+    <main className="min-h-screen bg-gradient-to-b from-linen to-surface">
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-charcoal via-[#2c3134] to-charcoal">
         <div className="absolute inset-0">
@@ -269,12 +270,12 @@ export default function ProductsPage() {
           <div className="lg:hidden mb-4">
             <div className="flex items-center justify-between mb-3">
               <div>
-                <h2 className="font-display text-lg font-bold text-charcoal">Products</h2>
-                <p className="text-xs text-[#4f5356]">{filteredAndSorted.length} items</p>
+                <h2 className="font-display text-lg font-bold text-ink">Products</h2>
+                <p className="text-xs text-copy-muted">{filteredAndSorted.length} items</p>
               </div>
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-sand rounded-lg text-xs text-[#3d4246]"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-surface border border-sand rounded-lg text-xs text-copy"
               >
                 <Filter size={14} />
                 <span>Filter</span>
@@ -286,7 +287,7 @@ export default function ProductsPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="w-full appearance-none bg-white border border-sand rounded-lg pl-3 pr-7 py-1.5 text-xs text-[#3d4246]"
+                  className="w-full appearance-none bg-surface border border-sand rounded-lg pl-3 pr-7 py-1.5 text-xs text-copy"
                 >
                   {SORT_OPTIONS.map((option) => (
                     <option key={option.id} value={option.id}>
@@ -297,18 +298,18 @@ export default function ProductsPage() {
                 <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 h-3 w-3 text-grey" />
               </div>
 
-              <div className="flex items-center gap-1 bg-white border border-sand rounded-lg p-0.5">
+              <div className="flex items-center gap-1 bg-surface border border-sand rounded-lg p-0.5">
                 <button
                   onClick={() => setMobileView("grid")}
-                  className={`p-1.5 rounded ${mobileView === "grid" ? "bg-[#ede4d5]" : ""}`}
+                  className={`p-1.5 rounded ${mobileView === "grid" ? "bg-oat" : ""}`}
                 >
-                  <Grid size={14} className={mobileView === "grid" ? "text-rust" : "text-grey"} />
+                  <Grid size={14} className={mobileView === "grid" ? "text-accent" : "text-grey"} />
                 </button>
                 <button
                   onClick={() => setMobileView("list")}
-                  className={`p-1.5 rounded ${mobileView === "list" ? "bg-[#ede4d5]" : ""}`}
+                  className={`p-1.5 rounded ${mobileView === "list" ? "bg-oat" : ""}`}
                 >
-                  <List size={14} className={mobileView === "list" ? "text-rust" : "text-grey"} />
+                  <List size={14} className={mobileView === "list" ? "text-accent" : "text-grey"} />
                 </button>
               </div>
             </div>
@@ -317,16 +318,16 @@ export default function ProductsPage() {
           <div className="flex flex-col lg:flex-row gap-5 lg:gap-6">
             {/* Filters */}
             <div className={`${showFilters ? "block" : "hidden"} lg:block lg:w-56 flex-shrink-0`}>
-              <div className="bg-white rounded-xl border border-sand p-4 lg:sticky lg:top-6">
+              <div className="bg-surface rounded-xl border border-sand p-4 lg:sticky lg:top-6">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-display font-bold text-charcoal text-sm">Categories</h3>
+                  <h3 className="font-display font-bold text-ink text-sm">Categories</h3>
                   <button
                     onClick={() => {
                       setActiveFilter("all");
                       setQuery("");
                     }}
                     className="text-xs hover:opacity-80"
-                    style={{ color: BRAND }}
+                    style={{ color: BRAND_TEXT }}
                   >
                     Reset
                   </button>
@@ -346,11 +347,11 @@ export default function ProductsPage() {
                         }}
                         className={`flex items-center gap-2.5 w-full p-2.5 rounded-lg transition-all ${
                           isActive
-                            ? "bg-[#fbefe9] border border-[#efc2ad] text-[#8f3a21]"
-                            : "hover:bg-[#f3ece1] text-[#3d4246]"
+                            ? "bg-blush border border-[#efc2ad] text-[#8f3a21] dark:border-[#5c3324] dark:text-accent-deep"
+                            : "hover:bg-linen text-copy"
                         } text-xs`}
                       >
-                        <div className={`p-1.5 rounded ${isActive ? "bg-[#f6dccf]" : "bg-[#ede4d5]"}`}>
+                        <div className={`p-1.5 rounded ${isActive ? "bg-peach" : "bg-oat"}`}>
                           {filter.icon}
                         </div>
                         <span className="font-medium">{filter.label}</span>
@@ -360,13 +361,13 @@ export default function ProductsPage() {
                 </div>
 
                 <div className="mt-5 pt-5 border-t border-sand">
-                  <div className="flex items-center gap-3 p-3 bg-[#f3ece1] rounded-lg">
-                    <div className="p-1.5 bg-[#f6dccf] rounded">
-                      <Truck size={16} className="text-rust" />
+                  <div className="flex items-center gap-3 p-3 bg-linen rounded-lg">
+                    <div className="p-1.5 bg-peach rounded">
+                      <Truck size={16} className="text-accent" />
                     </div>
                     <div>
-                      <div className="font-medium text-xs text-charcoal">Nationwide Delivery</div>
-                      <div className="text-[11px] text-[#4f5356]">
+                      <div className="font-medium text-xs text-ink">Nationwide Delivery</div>
+                      <div className="text-[11px] text-copy-muted">
                         Scheduling depends on location & quantity.
                       </div>
                     </div>
@@ -379,11 +380,11 @@ export default function ProductsPage() {
             <div className="flex-1 min-w-0">
               {filteredAndSorted.length === 0 ? (
                 <div className="text-center py-10 sm:py-12">
-                  <div className="w-14 h-14 mx-auto bg-[#ede4d5] rounded-full flex items-center justify-center">
+                  <div className="w-14 h-14 mx-auto bg-oat rounded-full flex items-center justify-center">
                     <Search size={22} className="text-grey" />
                   </div>
-                  <h3 className="font-display mt-3 text-base sm:text-lg font-bold text-charcoal">No products found</h3>
-                  <p className="text-[#4f5356] mt-1 text-xs sm:text-sm">
+                  <h3 className="font-display mt-3 text-base sm:text-lg font-bold text-ink">No products found</h3>
+                  <p className="text-copy-muted mt-1 text-xs sm:text-sm">
                     Try adjusting your search or filter.
                   </p>
                   <button
@@ -415,7 +416,7 @@ export default function ProductsPage() {
                             className="group"
                           >
                             <div
-                              className="relative rounded-xl border border-sand overflow-hidden bg-white shadow-sm hover:shadow-lg transition-all duration-200 cursor-pointer"
+                              className="relative rounded-xl border border-sand overflow-hidden bg-surface shadow-sm hover:shadow-lg transition-all duration-200 cursor-pointer"
                               onClick={() => toggleCard(product.id)}
                             >
                               {/* IMAGE ONLY (default view) */}
@@ -440,12 +441,12 @@ export default function ProductsPage() {
                               </div>
 
                               <div className="px-3 pt-3 sm:px-4">
-                                <h3 className="font-display font-bold text-charcoal">{product.title}</h3>
-                                <p className="text-xs text-[#4f5356]">{product.subtitle}</p>
+                                <h3 className="font-display font-bold text-ink">{product.title}</h3>
+                                <p className="text-xs text-copy-muted">{product.subtitle}</p>
                                 <Link
                                   href={product.href}
                                   onClick={(event) => event.stopPropagation()}
-                                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#ad4527] hover:underline"
+                                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-accent-deep hover:underline"
                                 >
                                   Explore {product.title} <ArrowRight size={12} />
                                 </Link>
@@ -453,11 +454,11 @@ export default function ProductsPage() {
 
                               {/* DETAILS – only rendered when card is open */}
                               {isOpen && (
-                                <div className="p-3 sm:p-4 border-t border-sand bg-white">
-                                  <h4 className="font-bold text-charcoal text-sm sm:text-base">
+                                <div className="p-3 sm:p-4 border-t border-sand bg-surface">
+                                  <h4 className="font-bold text-ink text-sm sm:text-base">
                                     {product.title}
                                   </h4>
-                                  <p className="text-xs sm:text-sm text-[#4f5356] mt-0.5">
+                                  <p className="text-xs sm:text-sm text-copy-muted mt-0.5">
                                     {product.subtitle}
                                   </p>
 
@@ -465,7 +466,7 @@ export default function ProductsPage() {
                                     {product.points.map((point, idx) => (
                                       <li
                                         key={idx}
-                                        className="text-xs sm:text-sm text-[#3d4246] flex items-start gap-2"
+                                        className="text-xs sm:text-sm text-copy flex items-start gap-2"
                                       >
                                         <span
                                           className="mt-1.5 h-1.5 w-1.5 rounded-full"
@@ -476,14 +477,14 @@ export default function ProductsPage() {
                                     ))}
                                   </ul>
 
-                                  <div className="mt-2.5 border-t border-[#ede4d5] pt-2.5 space-y-2">
-                                    <ul className="space-y-1.5 text-[11px] sm:text-xs text-[#3d4246]">
+                                  <div className="mt-2.5 border-t border-oat pt-2.5 space-y-2">
+                                    <ul className="space-y-1.5 text-[11px] sm:text-xs text-copy">
                                       {product.features.map((feature) => (
                                         <li key={feature} className="flex items-start gap-2">
                                           <Check
                                             size={12}
                                             className="mt-0.5"
-                                            style={{ color: BRAND }}
+                                            style={{ color: BRAND_TEXT }}
                                           />
                                           <span>{feature}</span>
                                         </li>
@@ -509,7 +510,7 @@ export default function ProductsPage() {
                             key={product.id}
                             initial={{ opacity: 0, x: -8 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="bg-white rounded-xl border border-sand overflow-hidden hover:shadow-md transition-all cursor-pointer"
+                            className="bg-surface rounded-xl border border-sand overflow-hidden hover:shadow-md transition-all cursor-pointer"
                             onClick={() => toggleCard(product.id)}
                           >
                             <div className="flex flex-col sm:flex-row">
@@ -531,10 +532,10 @@ export default function ProductsPage() {
                               <div className="flex-1 p-3 sm:p-4">
                                 <div className="flex items-start justify-between gap-3">
                                   <div>
-                                    <h3 className="font-display font-bold text-charcoal text-sm sm:text-base">
+                                    <h3 className="font-display font-bold text-ink text-sm sm:text-base">
                                       {product.title}
                                     </h3>
-                                    <p className="text-[#4f5356] text-xs sm:text-sm mt-0.5">
+                                    <p className="text-copy-muted text-xs sm:text-sm mt-0.5">
                                       {product.subtitle}
                                     </p>
                                   </div>
@@ -546,8 +547,8 @@ export default function ProductsPage() {
                                 </div>
 
                                 {isOpen && (
-                                  <div className="mt-2.5 border-t border-[#ede4d5] pt-2.5 space-y-2">
-                                    <ul className="space-y-1 text-xs sm:text-sm text-[#3d4246]">
+                                  <div className="mt-2.5 border-t border-oat pt-2.5 space-y-2">
+                                    <ul className="space-y-1 text-xs sm:text-sm text-copy">
                                       {product.points.map((point) => (
                                         <li key={point} className="flex items-start gap-2">
                                           <div
@@ -559,13 +560,13 @@ export default function ProductsPage() {
                                       ))}
                                     </ul>
 
-                                    <ul className="space-y-1.5 text-[11px] sm:text-xs text-[#3d4246]">
+                                    <ul className="space-y-1.5 text-[11px] sm:text-xs text-copy">
                                       {product.features.map((feature) => (
                                         <li key={feature} className="flex items-start gap-2">
                                           <Check
                                             size={13}
                                             className="mt-0.5"
-                                            style={{ color: BRAND }}
+                                            style={{ color: BRAND_TEXT }}
                                           />
                                           <span>{feature}</span>
                                         </li>

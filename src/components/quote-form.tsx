@@ -45,12 +45,12 @@ const serverSearch = () => "";
 const focusOnMount = (node: HTMLElement | null) => node?.focus();
 
 const needChip =
-  "group relative flex min-h-12 cursor-pointer items-center rounded-xl border border-charcoal/20 px-3.5 py-2.5 text-sm font-medium text-charcoal/85 transition-colors hover:border-charcoal/40 has-checked:border-rust has-checked:bg-rust/10 has-checked:text-charcoal has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
+  "group relative flex min-h-12 cursor-pointer items-center rounded-xl border border-ink/20 px-3.5 py-2.5 text-sm font-medium text-ink/85 transition-colors hover:border-ink/40 has-checked:border-rust has-checked:bg-rust/10 has-checked:text-ink has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
 const sizePill =
-  "cursor-pointer rounded-full border border-charcoal/20 px-4 py-2 text-sm text-charcoal/85 transition-colors hover:border-charcoal/40 has-checked:border-rust has-checked:bg-rust has-checked:font-semibold has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
+  "cursor-pointer rounded-full border border-ink/20 px-4 py-2 text-sm text-ink/85 transition-colors hover:border-ink/40 has-checked:border-rust has-checked:bg-rust has-checked:font-semibold has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
 const field =
-  "mt-1.5 block w-full rounded-xl border border-charcoal/25 bg-white px-4 py-3 text-base text-charcoal outline-none transition placeholder:text-grey focus:border-rust focus:ring-2 focus:ring-rust/25 sm:text-sm";
-const question = "text-sm font-medium text-charcoal";
+  "mt-1.5 block w-full rounded-xl border border-ink/25 bg-surface px-4 py-3 text-base text-ink outline-none transition placeholder:text-grey focus:border-rust focus:ring-2 focus:ring-rust/25 sm:text-sm";
+const question = "text-sm font-medium text-ink";
 const optional = "ml-1.5 text-xs font-normal text-slate";
 
 export function QuoteForm({ source }: { source: QuoteSource }) {
@@ -103,7 +103,7 @@ export function QuoteForm({ source }: { source: QuoteSource }) {
             <h3 className="mt-5 font-display text-xl font-bold">
               Thanks{result.firstName && ` ${result.firstName}`}, your request is with our team.
             </h3>
-            <p className="mt-2 max-w-md text-sm leading-6 text-charcoal/75">
+            <p className="mt-2 max-w-md text-sm leading-6 text-ink/75">
               We&apos;ll call you during working hours (Mon–Sat, 8am–5pm) to confirm a few details and give you a
               price.
             </p>
@@ -119,7 +119,7 @@ export function QuoteForm({ source }: { source: QuoteSource }) {
               href={result.photosUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-charcoal/25 px-5 py-2.5 text-sm font-semibold transition hover:border-rust"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-5 py-2.5 text-sm font-semibold transition hover:border-rust"
             >
               <MessageCircle className="h-4 w-4 text-whatsapp" />
               Send site photos on WhatsApp
@@ -127,7 +127,7 @@ export function QuoteForm({ source }: { source: QuoteSource }) {
             <button
               type="button"
               onClick={startOver}
-              className="text-sm text-slate underline-offset-4 transition hover:text-charcoal hover:underline"
+              className="text-sm text-slate underline-offset-4 transition hover:text-ink hover:underline"
             >
               Send another request
             </button>
@@ -218,22 +218,22 @@ export function QuoteForm({ source }: { source: QuoteSource }) {
         </AnimatePresence>
 
         {pattern && (
-          <p className="-mt-2 flex flex-wrap items-center gap-x-2 text-sm text-charcoal/75">
+          <p className="-mt-2 flex flex-wrap items-center gap-x-2 text-sm text-ink/75">
             <input type="hidden" name="pattern" value={pattern} />
             Pattern you picked:
-            <span className="font-semibold text-charcoal">{pattern}</span>
+            <span className="font-semibold text-ink">{pattern}</span>
             <button
               type="button"
               onClick={() => setPatternDropped(true)}
               aria-label={`Remove the ${pattern} pattern`}
-              className="rounded-full p-1 text-slate transition hover:bg-black/5 hover:text-charcoal"
+              className="rounded-full p-1 text-slate transition hover:bg-black/5 hover:text-ink"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           </p>
         )}
 
-        <div className="space-y-4 border-t border-dashed border-charcoal/20 pt-5">
+        <div className="space-y-4 border-t border-dashed border-ink/20 pt-5">
           <label className="block">
             <span className={question}>Where is the site?</span>
             <input
@@ -276,7 +276,7 @@ export function QuoteForm({ source }: { source: QuoteSource }) {
           </div>
 
           <details className="group/extra">
-            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-rust [&::-webkit-details-marker]:hidden">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-accent [&::-webkit-details-marker]:hidden">
               <Plus className="h-4 w-4 transition-transform group-open/extra:rotate-45" />
               Add an email or a note
               <span className="text-xs font-normal text-slate">optional</span>
@@ -317,7 +317,7 @@ export function QuoteForm({ source }: { source: QuoteSource }) {
                 href={result.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-charcoal px-4 py-2 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-surface"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 Send on WhatsApp

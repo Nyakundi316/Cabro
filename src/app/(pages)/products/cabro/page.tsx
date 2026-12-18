@@ -515,7 +515,7 @@ export default function CabroProductsPage() {
   return (
     <section
       id="cabro-gallery"
-      className="min-h-screen py-12 sm:py-16 lg:py-20 font-sans bg-gradient-to-b from-[#f3ece1] to-white"
+      className="min-h-screen py-12 sm:py-16 lg:py-20 font-sans bg-gradient-to-b from-linen to-surface"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* HERO */}
@@ -527,7 +527,7 @@ export default function CabroProductsPage() {
             transition={{ duration: 0.5 }}
             className="order-2 lg:order-1"
           >
-            <div className="relative rounded-2xl overflow-hidden shadow-xl border border-black/10 bg-white">
+            <div className="relative rounded-2xl overflow-hidden shadow-xl border border-black/10 bg-surface">
               <div className="aspect-[16/9] relative">
                 <Image
                   src="/images/forcard.png"
@@ -549,17 +549,17 @@ export default function CabroProductsPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="order-1 lg:order-2"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border bg-white/80 px-4 py-1.5 mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border bg-surface/80 px-4 py-1.5 mb-4">
               <span
                 className="h-2 w-2 rounded-full animate-pulse"
                 style={{ backgroundColor: BRAND_GOLD }}
               />
-              <span className="text-xs font-semibold tracking-[0.18em] uppercase text-[#3d4246]">
+              <span className="text-xs font-semibold tracking-[0.18em] uppercase text-copy">
                 Cabro Paving Blocks
               </span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight mb-3">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight mb-3">
               Cabro Blocks in Kenya{" "}
               <span
                 className="text-transparent bg-clip-text"
@@ -571,20 +571,20 @@ export default function CabroProductsPage() {
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-[#3d4246] leading-relaxed mb-5 max-w-xl">
+            <p className="text-sm sm:text-base lg:text-lg text-copy leading-relaxed mb-5 max-w-xl">
               We manufacture interlocking cabro paving blocks at our Kiambu
               yard and supply or install them across Nairobi and nearby
               counties — from 60mm residential pavers to 80mm heavy-duty
               patterns for industrial yards and estate access roads.
             </p>
 
-            <div className="flex flex-wrap gap-3 text-xs sm:text-sm text-[#3d4246]">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white shadow-sm border border-sand">
-                <Ruler className="w-4 h-4 text-[#4f5356]" />
+            <div className="flex flex-wrap gap-3 text-xs sm:text-sm text-copy">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface shadow-sm border border-sand">
+                <Ruler className="w-4 h-4 text-copy-muted" />
                 50mm, 60mm &amp; 80mm thickness options
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white shadow-sm border border-sand">
-                <Grid3X3 className="w-4 h-4 text-[#4f5356]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface shadow-sm border border-sand">
+                <Grid3X3 className="w-4 h-4 text-copy-muted" />
                 Brick, Dumble, Trihex, Unipaver &amp; more
               </div>
               <a
@@ -601,15 +601,15 @@ export default function CabroProductsPage() {
         {/* FILTERS */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-charcoal">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-ink">
               Cabro Gallery
             </h2>
-            <p className="text-xs sm:text-sm text-[#4f5356]">
+            <p className="text-xs sm:text-sm text-copy-muted">
               Tap any pattern to view details, thickness and ideal usage.
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap gap-2 bg-white/80 p-1.5 rounded-full border border-sand">
+          <div className="inline-flex flex-wrap gap-2 bg-surface/80 p-1.5 rounded-full border border-sand">
             {[
               { id: "all", label: "All" },
               { id: "60mm", label: "60mm" },
@@ -621,8 +621,8 @@ export default function CabroProductsPage() {
                 onClick={() => setFilter(f.id as Filter)}
                 className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${
                   filter === f.id
-                    ? "bg-charcoal text-white shadow-sm"
-                    : "bg-transparent text-[#3d4246] hover:bg-[#ede4d5]"
+                    ? "bg-ink text-surface shadow-sm"
+                    : "bg-transparent text-copy hover:bg-oat"
                 }`}
               >
                 {f.label}
@@ -642,7 +642,7 @@ export default function CabroProductsPage() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: index * 0.04 }}
               onClick={() => setActive(product)}
-              className="group relative w-full overflow-hidden rounded-2xl bg-white border border-sand shadow-sm hover:shadow-md transition-all"
+              className="group relative w-full overflow-hidden rounded-2xl bg-surface border border-sand shadow-sm hover:shadow-md transition-all"
             >
               <div className="relative aspect-[4/3]">
                 <Image
@@ -662,7 +662,7 @@ export default function CabroProductsPage() {
                       {product.pattern} • {product.thickness}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 text-[10px] sm:text-xs font-semibold text-charcoal">
+                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-surface/90 text-[10px] sm:text-xs font-semibold text-ink">
                     View details
                     <ArrowRight className="w-3 h-3" />
                   </span>
@@ -675,15 +675,15 @@ export default function CabroProductsPage() {
         <section className="mt-16" aria-labelledby="cabro-yard-gallery-heading">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
             <div className="max-w-xl">
-              <h2 id="cabro-yard-gallery-heading" className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+              <h2 id="cabro-yard-gallery-heading" className="font-display text-2xl sm:text-3xl font-bold text-ink">
                 Fresh from our production yard
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#4f5356]">
+              <p className="mt-2 text-sm sm:text-base text-copy-muted">
                 Real photos from our Kiambu yard, grouped by pattern. Tap a
                 pattern to see every shot.
               </p>
             </div>
-            <p className="text-xs sm:text-sm text-[#8a8f92] tabular-nums">
+            <p className="text-xs sm:text-sm text-grey tabular-nums">
               {YARD_STOCK.length} patterns ·{" "}
               {YARD_STOCK.flatMap((t) => t.media).filter((m) => m.kind === "clip").length} yard clips
             </p>
@@ -705,7 +705,7 @@ export default function CabroProductsPage() {
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.4, delay: index * 0.07, ease: "easeOut" }}
                   aria-label={`View ${type.name} cabro photos`}
-                  className={`group relative overflow-hidden rounded-2xl bg-[#e4dccd] text-left shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-lg ${
+                  className={`group relative overflow-hidden rounded-2xl bg-[#e4dccd] dark:bg-oat text-left shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-lg ${
                     lead ? "col-span-2 aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto" : "aspect-[4/5]"
                   }`}
                 >
@@ -733,13 +733,13 @@ export default function CabroProductsPage() {
                     />
                   )}
 
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-charcoal tabular-nums shadow-sm">
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-semibold text-ink tabular-nums shadow-sm">
                     <span className="inline-flex items-center gap-1">
                       <Images className="h-3.5 w-3.5" />
                       {photos.length}
                     </span>
                     {clipCount > 0 && (
-                      <span className="inline-flex items-center gap-1 border-l border-charcoal/15 pl-2">
+                      <span className="inline-flex items-center gap-1 border-l border-ink/15 pl-2">
                         <Play className="h-3 w-3 fill-current" />
                         {clipCount}
                       </span>
@@ -779,55 +779,55 @@ export default function CabroProductsPage() {
         {/* 60mm VS 80mm */}
         <div className="mt-16 lg:mt-20 grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-start">
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
               60mm vs 80mm cabro — a quick comparison
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
               Thickness is the first decision on any cabro project. As a rule
               of thumb: 60mm for people and cars, 80mm wherever lorries, buses
               or constant traffic will pass. For the full breakdown, read our{" "}
               <Link
                 href="/guides/60mm-vs-80mm-cabro"
-                className="font-semibold text-[#ad4527] hover:underline"
+                className="font-semibold text-accent-deep hover:underline"
               >
                 60mm vs 80mm cabro guide
               </Link>
               .
             </p>
-            <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
               All our blocks are machine vibro-compacted at our production yard
               on Githunguri Road, Kiambu, for consistent density and a uniform
               finish.
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-sand bg-white">
+          <div className="overflow-x-auto rounded-2xl border border-sand bg-surface">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-[#f3ece1] text-left text-[#4f5356]">
+                <tr className="bg-linen text-left text-copy-muted">
                   <th className="px-4 py-3 font-semibold"> </th>
                   <th className="px-4 py-3 font-semibold">60mm cabro</th>
                   <th className="px-4 py-3 font-semibold">80mm cabro</th>
                 </tr>
               </thead>
-              <tbody className="text-[#2c3134]">
-                <tr className="border-t border-[#ede4d5]">
-                  <td className="px-4 py-3 font-medium text-[#4f5356]">Best for</td>
+              <tbody className="text-ink-soft">
+                <tr className="border-t border-oat">
+                  <td className="px-4 py-3 font-medium text-copy-muted">Best for</td>
                   <td className="px-4 py-3">Driveways, compounds, walkways, patios</td>
                   <td className="px-4 py-3">Parking lots, estate roads, petrol stations, yards</td>
                 </tr>
-                <tr className="border-t border-[#ede4d5]">
-                  <td className="px-4 py-3 font-medium text-[#4f5356]">Traffic</td>
+                <tr className="border-t border-oat">
+                  <td className="px-4 py-3 font-medium text-copy-muted">Traffic</td>
                   <td className="px-4 py-3">Pedestrians &amp; light vehicles</td>
                   <td className="px-4 py-3">Trucks &amp; frequent heavy traffic</td>
                 </tr>
-                <tr className="border-t border-[#ede4d5]">
-                  <td className="px-4 py-3 font-medium text-[#4f5356]">Patterns</td>
+                <tr className="border-t border-oat">
+                  <td className="px-4 py-3 font-medium text-copy-muted">Patterns</td>
                   <td className="px-4 py-3">Widest choice of shapes &amp; colours</td>
                   <td className="px-4 py-3">Trihex, unipaver, zigzag &amp; other heavy-duty profiles</td>
                 </tr>
-                <tr className="border-t border-[#ede4d5]">
-                  <td className="px-4 py-3 font-medium text-[#4f5356]">Base needed</td>
+                <tr className="border-t border-oat">
+                  <td className="px-4 py-3 font-medium text-copy-muted">Base needed</td>
                   <td className="px-4 py-3">Compacted base for light loads</td>
                   <td className="px-4 py-3">Well-compacted, thicker base with edge restraints</td>
                 </tr>
@@ -838,16 +838,16 @@ export default function CabroProductsPage() {
 
         {/* SUPPLY, DELIVERY & INSTALLATION */}
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl border border-sand bg-white p-6">
+          <div className="rounded-2xl border border-sand bg-surface p-6">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rust/15">
-                <Truck className="h-5 w-5 text-[#ad4527]" />
+                <Truck className="h-5 w-5 text-accent-deep" />
               </span>
-              <h2 className="font-display text-lg sm:text-xl font-bold text-charcoal">
+              <h2 className="font-display text-lg sm:text-xl font-bold text-ink">
                 Supply &amp; delivery
               </h2>
             </div>
-            <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
               Order blocks only and we deliver from our Kiambu yard to sites
               across Nairobi, Kiambu, Ruiru, Thika, Juja, Githunguri and nearby
               areas. Delivery is scheduled by location and quantity — share
@@ -855,29 +855,29 @@ export default function CabroProductsPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-sand bg-white p-6">
+          <div className="rounded-2xl border border-sand bg-surface p-6">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rust/15">
-                <Hammer className="h-5 w-5 text-[#ad4527]" />
+                <Hammer className="h-5 w-5 text-accent-deep" />
               </span>
-              <h2 className="font-display text-lg sm:text-xl font-bold text-charcoal">
+              <h2 className="font-display text-lg sm:text-xl font-bold text-ink">
                 Professional installation
               </h2>
             </div>
-            <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
               Our teams handle the full job: site assessment, excavation, base
               compaction, laying, cutting, kerbs and sand filling. See how we
               work on the{" "}
               <Link
                 href="/cabro-installation-nairobi"
-                className="font-semibold text-[#ad4527] hover:underline"
+                className="font-semibold text-accent-deep hover:underline"
               >
                 cabro installation page
               </Link>{" "}
               or browse{" "}
               <Link
                 href="/projects"
-                className="font-semibold text-[#ad4527] hover:underline"
+                className="font-semibold text-accent-deep hover:underline"
               >
                 cabro project gallery
               </Link>
@@ -890,18 +890,18 @@ export default function CabroProductsPage() {
         <section
           id="calculator"
           aria-labelledby="cabro-calculator-heading"
-          className="mt-14 scroll-mt-28 rounded-3xl border border-sand bg-white p-5 sm:p-8"
+          className="mt-14 scroll-mt-28 rounded-3xl border border-sand bg-surface p-5 sm:p-8"
         >
           <div className="mb-8 max-w-2xl">
-            <h2 id="cabro-calculator-heading" className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+            <h2 id="cabro-calculator-heading" className="font-display text-2xl sm:text-3xl font-bold text-ink">
               Cabro prices per m², worked out for your area
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-copy leading-relaxed">
               Enter your area and every block on our price list is priced for it. Delivery and installation depend
               on your site, so we quote those separately. See{" "}
               <Link
                 href="/cabro-blocks-prices-kenya"
-                className="font-semibold text-[#ad4527] hover:underline"
+                className="font-semibold text-accent-deep hover:underline"
               >
                 what else goes into the final cost
               </Link>
@@ -913,20 +913,20 @@ export default function CabroProductsPage() {
 
         {/* FAQ */}
         <div className="mt-14">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-charcoal">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
             Cabro blocks — frequently asked questions
           </h2>
           <div className="mt-5 space-y-3 max-w-3xl">
             {CABRO_FAQS.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-2xl border border-sand bg-white px-5 py-4"
+                className="group rounded-2xl border border-sand bg-surface px-5 py-4"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm sm:text-base font-semibold text-charcoal">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm sm:text-base font-semibold text-ink">
                   {faq.question}
                   <ChevronDown className="h-4 w-4 shrink-0 text-slate transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
                   {faq.answer}
                 </p>
               </details>
@@ -981,7 +981,7 @@ export default function CabroProductsPage() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 10 }}
               transition={{ duration: 0.25 }}
-              className="relative w-full max-w-5xl bg-white rounded-3xl overflow-hidden shadow-2xl"
+              className="relative w-full max-w-5xl bg-surface rounded-3xl overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close button */}
@@ -1011,30 +1011,30 @@ export default function CabroProductsPage() {
                     <p className="text-xs font-semibold tracking-[0.18em] uppercase text-slate mb-1">
                       Cabro Pattern
                     </p>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-charcoal">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-ink">
                       {active.name}
                     </h3>
-                    <p className="text-sm text-[#4f5356] mt-1">
+                    <p className="text-sm text-copy-muted mt-1">
                       {active.pattern} • {active.thickness} • {active.colorMix}
                     </p>
                   </div>
 
-                  <p className="text-sm sm:text-base text-[#3d4246] leading-relaxed">
+                  <p className="text-sm sm:text-base text-copy leading-relaxed">
                     {active.bestFor}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                    <div className="rounded-xl bg-[#f3ece1] border border-[#ede4d5] p-3">
+                    <div className="rounded-xl bg-linen border border-oat p-3">
                       <p className="text-[11px] font-semibold uppercase text-slate mb-1">
                         Strength &amp; Performance
                       </p>
-                      <p className="text-[#2c3134]">{active.strength}</p>
+                      <p className="text-ink-soft">{active.strength}</p>
                     </div>
-                    <div className="rounded-xl bg-[#f3ece1] border border-[#ede4d5] p-3">
+                    <div className="rounded-xl bg-linen border border-oat p-3">
                       <p className="text-[11px] font-semibold uppercase text-slate mb-1">
                         Surface &amp; Finish
                       </p>
-                      <p className="text-[#2c3134]">{active.surface}</p>
+                      <p className="text-ink-soft">{active.surface}</p>
                     </div>
                   </div>
 

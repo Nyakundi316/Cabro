@@ -96,13 +96,13 @@ export function CoreProducts() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-rust uppercase">
+            <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
               Our Products
             </span>
             <h2 className="font-display text-3xl leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl">
               Precision concrete products made in Kenya
             </h2>
-            <p className="mt-4 text-base leading-7 text-charcoal/75">
+            <p className="mt-4 text-base leading-7 text-ink/75">
               We supply durable, well-finished concrete products for residential, commercial and industrial projects
               across Kenya.
             </p>
@@ -114,10 +114,10 @@ export function CoreProducts() {
                 "Nationwide delivery support",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rust/10 text-rust">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rust/10 text-accent">
                     <Check size={14} />
                   </div>
-                  <span className="text-sm text-charcoal/85">{item}</span>
+                  <span className="text-sm text-ink/85">{item}</span>
                 </div>
               ))}
             </div>
@@ -140,7 +140,7 @@ export function CoreProducts() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08, duration: 0.45 }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-sand bg-white shadow-sm transition-shadow hover:shadow-lg"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-sand bg-surface shadow-sm transition-shadow hover:shadow-lg"
             >
               <Link
                 href={product.galleryHref}
@@ -175,7 +175,7 @@ export function CoreProducts() {
 
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {product.features.map((f) => (
-                    <span key={f} className="rounded-md bg-sand/40 px-2 py-1 text-[11px] text-charcoal/75">
+                    <span key={f} className="rounded-md bg-sand/40 px-2 py-1 text-[11px] text-ink/75">
                       {f}
                     </span>
                   ))}
@@ -184,7 +184,7 @@ export function CoreProducts() {
                 <div className="mt-5 flex items-center justify-between border-t border-sand pt-4">
                   <Link
                     href={product.href}
-                    className="flex items-center gap-1.5 text-sm font-semibold text-rust transition-colors hover:text-[#ad4527]"
+                    className="flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent-deep"
                   >
                     View Details <ArrowRight size={14} />
                   </Link>

@@ -84,7 +84,7 @@ const YARD_GALLERY = [
 
 export default function KerbsDrainagePage() {
   return (
-    <main className="bg-white text-charcoal">
+    <main className="bg-surface text-ink">
       {/* HERO — high-impact focal photo under a left-heavy scrim, editorial type, floating glass stat bar */}
       <section className="relative overflow-hidden bg-charcoal">
         <div className="absolute inset-0">
@@ -164,11 +164,11 @@ export default function KerbsDrainagePage() {
       </section>
 
       {/* OVERVIEW */}
-      <section className="py-14 sm:py-16 border-b border-[#ede4d5]">
+      <section className="py-14 sm:py-16 border-b border-oat">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-2 items-start">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold">What we supply</h2>
-            <p className="mt-3 text-[#4f5356]">
+            <p className="mt-3 text-copy-muted">
               Precast kerbing and drainage units that finish paved areas
               properly — keeping edges straight, protecting cabro from
               spreading, and moving stormwater where it should go.
@@ -182,16 +182,16 @@ export default function KerbsDrainagePage() {
                 "Helps prevent erosion along driveways and roads",
                 "Delivery coordination based on location and quantity",
               ].map((x) => (
-                <li key={x} className="flex items-start gap-3 text-[#3d4246]">
-                  <CheckCircle2 size={18} style={{ color: BRAND }} className="mt-0.5" />
+                <li key={x} className="flex items-start gap-3 text-copy">
+                  <CheckCircle2 size={18} style={{ color: "var(--accent)" }} className="mt-0.5" />
                   <span>{x}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8 rounded-3xl border border-black/10 bg-[#f3ece1] p-6">
+            <div className="mt-8 rounded-3xl border border-black/10 bg-linen p-6">
               <h3 className="font-display font-bold">How to order</h3>
-              <p className="mt-2 text-sm text-[#4f5356] leading-relaxed">
+              <p className="mt-2 text-sm text-copy-muted leading-relaxed">
                 Share the length of edging or drainage run in metres and where
                 the site is. We&apos;ll advise on kerb profile, invert block
                 sizing and delivery options.
@@ -200,7 +200,7 @@ export default function KerbsDrainagePage() {
           </div>
 
           {/* Highlight image */}
-          <div className="rounded-3xl border border-black/10 overflow-hidden bg-white shadow-sm">
+          <div className="rounded-3xl border border-black/10 overflow-hidden bg-surface shadow-sm">
             <div className="relative h-[320px] w-full">
               <Image
                 src="/images/products/kerbs-drainage/kerbs 1 (1).jpeg"
@@ -211,9 +211,9 @@ export default function KerbsDrainagePage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">
-                <div className="rounded-2xl bg-white/92 backdrop-blur px-4 py-3 border border-black/10">
+                <div className="rounded-2xl bg-surface/92 backdrop-blur px-4 py-3 border border-black/10">
                   <div className="font-semibold">Edging that lasts</div>
-                  <div className="text-sm text-[#4f5356]">
+                  <div className="text-sm text-copy-muted">
                     Ask about matching kerbs for your cabro or estate road
                     project.
                   </div>
@@ -230,7 +230,7 @@ export default function KerbsDrainagePage() {
           <div className="flex items-center justify-between gap-4 mb-8">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold">Kerb & drainage options</h2>
-              <p className="mt-2 text-[#4f5356] text-sm sm:text-base">
+              <p className="mt-2 text-copy-muted text-sm sm:text-base">
                 Common profiles we cast. Need a specific section or size? Talk
                 to us and we&apos;ll confirm availability.
               </p>
@@ -249,7 +249,7 @@ export default function KerbsDrainagePage() {
             {KERB_PRODUCTS.map((product) => (
               <article
                 key={product.id}
-                className="group rounded-3xl border border-[#ede4d5] overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow"
+                className="group rounded-3xl border border-oat overflow-hidden bg-surface shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="relative h-52 w-full overflow-hidden">
                   <Image
@@ -265,12 +265,12 @@ export default function KerbsDrainagePage() {
                 </div>
 
                 <div className="p-4 sm:p-5">
-                  <h3 className="font-display font-semibold text-charcoal text-sm sm:text-base">
+                  <h3 className="font-display font-semibold text-ink text-sm sm:text-base">
                     {product.name}
                   </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-[#4f5356]">{product.bestFor}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-copy-muted">{product.bestFor}</p>
 
-                  <ul className="mt-3 space-y-1.5 text-xs text-[#4f5356]">
+                  <ul className="mt-3 space-y-1.5 text-xs text-copy-muted">
                     {product.details.map((d) => (
                       <li key={d} className="flex gap-2">
                         <span
@@ -283,12 +283,12 @@ export default function KerbsDrainagePage() {
                   </ul>
 
                   <div className="mt-4 flex items-center justify-between text-xs">
-                    <span className="rounded-full bg-[#ede4d5] px-3 py-1 font-medium text-[#3d4246]">
+                    <span className="rounded-full bg-oat px-3 py-1 font-medium text-copy">
                       Call for pricing
                     </span>
                     <a
                       href="tel:+254714519642"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-charcoal hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink hover:underline"
                     >
                       Order this profile
                       <ArrowRight size={12} />
@@ -305,7 +305,7 @@ export default function KerbsDrainagePage() {
       <section id="product-gallery" className="pb-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl sm:text-3xl font-bold">From casting to site</h2>
-          <p className="mt-2 text-[#4f5356] text-sm sm:text-base max-w-2xl">
+          <p className="mt-2 text-copy-muted text-sm sm:text-base max-w-2xl">
             Recent photos of kerbs and drainage units at our production yard
             and on finished projects.
           </p>
@@ -314,7 +314,7 @@ export default function KerbsDrainagePage() {
             {YARD_GALLERY.map((photo) => (
               <figure
                 key={photo.src}
-                className="rounded-3xl border border-[#ede4d5] overflow-hidden bg-white shadow-sm"
+                className="rounded-3xl border border-oat overflow-hidden bg-surface shadow-sm"
               >
                 <div className="relative h-56 w-full">
                   <Image
@@ -325,7 +325,7 @@ export default function KerbsDrainagePage() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
-                <figcaption className="px-4 py-3 text-xs sm:text-sm text-[#4f5356]">
+                <figcaption className="px-4 py-3 text-xs sm:text-sm text-copy-muted">
                   {photo.caption}
                 </figcaption>
               </figure>
@@ -342,7 +342,7 @@ export default function KerbsDrainagePage() {
             </Link>
             <a
               href="tel:+254714519642"
-              className="inline-flex items-center gap-2 justify-center rounded-full border border-[#d3c8b6] px-5 py-3 text-sm font-semibold text-[#2c3134] hover:bg-[#f3ece1] transition"
+              className="inline-flex items-center gap-2 justify-center rounded-full border border-dune px-5 py-3 text-sm font-semibold text-ink-soft hover:bg-linen transition"
             >
               <PhoneCall className="w-4 h-4" />
               Call Now

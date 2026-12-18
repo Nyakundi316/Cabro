@@ -75,7 +75,7 @@ export function Hero() {
 function QuoteStarter() {
   const field =
     "grid gap-0.5 border-sand px-[1.125rem] py-3 text-xs font-semibold text-slate focus-within:ring-2 focus-within:ring-rust focus-within:ring-inset md:px-6 md:py-3.5";
-  const control = "bg-transparent py-0.5 text-base font-medium text-charcoal outline-none placeholder:text-slate";
+  const control = "bg-transparent py-0.5 text-base font-medium text-ink outline-none placeholder:text-slate";
 
   return (
     <div className="shell relative z-10 -mt-14">

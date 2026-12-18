@@ -86,14 +86,14 @@ export default function PatternsGallery() {
   return (
     <section
       id="patterns-gallery"
-      className="relative w-full min-h-screen flex items-center bg-gradient-to-br from-[#f3ece1] to-[#ffffff] text-charcoal overflow-hidden py-12 lg:py-0"
+      className="relative w-full min-h-screen flex items-center bg-gradient-to-br from-linen to-surface text-ink overflow-hidden py-12 lg:py-0"
     >
       {/* Abstract pattern background */}
       <div className="absolute inset-0 pointer-events-none opacity-5">
         {[...Array(12)].map((_, i) => (
           <div
             key={i}
-            className="absolute border border-charcoal"
+            className="absolute border border-ink"
             style={{
               top: `${(i * 37) % 100}%`,
               left: `${(i * 61) % 100}%`,
@@ -108,19 +108,19 @@ export default function PatternsGallery() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="text-center mb-12 lg:mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#fbefe9] border border-[#f6dccf] mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blush border border-peach mb-6">
             <div className="w-2 h-2 rounded-full bg-rust" />
-            <span className="text-sm font-semibold text-[#8f3a21] uppercase tracking-wider">
+            <span className="text-sm font-semibold text-[#8f3a21] dark:text-accent-deep uppercase tracking-wider">
               Featured patterns
             </span>
           </div>
           
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            <span className="block text-charcoal">Masterful Paving</span>
-            <span className="block text-rust mt-2">Patterns & Designs</span>
+            <span className="block text-ink">Masterful Paving</span>
+            <span className="block text-accent mt-2">Patterns & Designs</span>
           </h1>
           
-          <p className="text-lg text-[#4f5356] max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg text-copy-muted max-w-3xl mx-auto leading-relaxed">
             Compare interlocking and decorative paving patterns for driveways,
             parking areas, compounds and walkways, then ask which thickness and
             layout suit your site.
@@ -130,14 +130,14 @@ export default function PatternsGallery() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-center">
           {/* Pattern Details Panel - Left */}
           <div className="lg:col-span-1 order-2 lg:order-1">
-            <div className="sticky top-8 bg-white/80 backdrop-blur-sm rounded-2xl border border-sand p-6 lg:p-8 shadow-lg">
+            <div className="sticky top-8 bg-surface/80 backdrop-blur-sm rounded-2xl border border-sand p-6 lg:p-8 shadow-lg">
               <div className="mb-6">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rust to-rust flex items-center justify-center">
                     <Palette className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h2 className="font-display text-2xl font-bold text-charcoal">
+                    <h2 className="font-display text-2xl font-bold text-ink">
                       {currentPattern.name}
                     </h2>
                     <p className="text-sm text-slate">
@@ -146,7 +146,7 @@ export default function PatternsGallery() {
                   </div>
                 </div>
                 
-                <p className="text-[#3d4246] text-lg leading-relaxed mb-6">
+                <p className="text-copy text-lg leading-relaxed mb-6">
                   {currentPattern.description}
                 </p>
               </div>
@@ -154,41 +154,41 @@ export default function PatternsGallery() {
               {/* Pattern Specifications */}
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-display font-semibold text-charcoal mb-3 flex items-center gap-2">
-                    <Check className="w-4 h-4 text-rust" />
+                  <h3 className="font-display font-semibold text-ink mb-3 flex items-center gap-2">
+                    <Check className="w-4 h-4 text-accent" />
                     Key Features
                   </h3>
                   <ul className="space-y-2">
                     {currentPattern.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3">
                         <div className="w-2 h-2 rounded-full bg-rust mt-2 flex-shrink-0" />
-                        <span className="text-[#3d4246]">{feature}</span>
+                        <span className="text-copy">{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-[#fbefe9] rounded-xl p-4 border border-[#f6dccf]">
+                  <div className="bg-blush rounded-xl p-4 border border-peach">
                     <div className="flex items-center gap-2 mb-2">
-                      <Ruler className="w-4 h-4 text-rust" />
-                      <span className="text-sm font-medium text-[#3d4246]">Thickness</span>
+                      <Ruler className="w-4 h-4 text-accent" />
+                      <span className="text-sm font-medium text-copy">Thickness</span>
                     </div>
-                    <p className="text-2xl font-bold text-charcoal">{currentPattern.thickness}</p>
+                    <p className="text-2xl font-bold text-ink">{currentPattern.thickness}</p>
                   </div>
                   
-                  <div className="bg-[#fbefe9] rounded-xl p-4 border border-[#f6dccf]">
+                  <div className="bg-blush rounded-xl p-4 border border-peach">
                     <div className="flex items-center gap-2 mb-2">
-                      <Shield className="w-4 h-4 text-rust" />
-                      <span className="text-sm font-medium text-[#3d4246]">Best For</span>
+                      <Shield className="w-4 h-4 text-accent" />
+                      <span className="text-sm font-medium text-copy">Best For</span>
                     </div>
-                    <p className="text-lg font-semibold text-charcoal">{currentPattern.bestFor}</p>
+                    <p className="text-lg font-semibold text-ink">{currentPattern.bestFor}</p>
                   </div>
                 </div>
 
                 {/* Pattern Selection */}
                 <div>
-                  <h3 className="font-display font-semibold text-charcoal mb-4">Select Pattern</h3>
+                  <h3 className="font-display font-semibold text-ink mb-4">Select Pattern</h3>
                   <div className="flex flex-wrap gap-3">
                     {patterns.map((pattern, idx) => (
                       <button
@@ -197,7 +197,7 @@ export default function PatternsGallery() {
                         className={`px-4 py-2 rounded-lg border transition-all ${
                           currentIndex === idx
                             ? "bg-rust text-white border-rust"
-                            : "bg-white text-[#3d4246] border-[#d3c8b6] hover:border-rust hover:bg-[#fbefe9]"
+                            : "bg-surface text-copy border-dune hover:border-rust hover:bg-blush"
                         }`}
                       >
                         {pattern.name.split(" ")[0]}
@@ -211,11 +211,11 @@ export default function PatternsGallery() {
 
           {/* Main Pattern Display - Center */}
           <div className="lg:col-span-2 order-1 lg:order-2">
-            <div className="relative overflow-hidden rounded-3xl shadow-2xl bg-white border border-sand">
+            <div className="relative overflow-hidden rounded-3xl shadow-2xl bg-surface border border-sand">
               {/* Navigation Buttons */}
               <button
                 onClick={prevSlide}
-                className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-white/90 backdrop-blur-sm border border-[#d3c8b6] flex items-center justify-center hover:bg-rust hover:text-white hover:border-rust transition-all duration-300 shadow-xl"
+                className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-surface/90 backdrop-blur-sm border border-dune flex items-center justify-center hover:bg-rust hover:text-white hover:border-rust transition-all duration-300 shadow-xl"
                 aria-label="Previous pattern"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -223,7 +223,7 @@ export default function PatternsGallery() {
               
               <button
                 onClick={nextSlide}
-                className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-white/90 backdrop-blur-sm border border-[#d3c8b6] flex items-center justify-center hover:bg-rust hover:text-white hover:border-rust transition-all duration-300 shadow-xl"
+                className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-surface/90 backdrop-blur-sm border border-dune flex items-center justify-center hover:bg-rust hover:text-white hover:border-rust transition-all duration-300 shadow-xl"
                 aria-label="Next pattern"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -270,7 +270,7 @@ export default function PatternsGallery() {
                                 className={`w-3 h-3 mx-0.5 rounded-full ${
                                   i < difficultyValue
                                     ? "bg-rust"
-                                    : "bg-[#4f5356]"
+                                    : "bg-copy-muted"
                                 }`}
                               />
                             );
@@ -323,8 +323,8 @@ export default function PatternsGallery() {
                   key={idx}
                   className={`bg-gradient-to-br ${benefit.color} rounded-2xl p-5 border border-sand backdrop-blur-sm`}
                 >
-                  <h4 className="font-bold text-charcoal text-lg mb-2">{benefit.title}</h4>
-                  <p className="text-[#4f5356] text-sm">{benefit.desc}</p>
+                  <h4 className="font-bold text-ink text-lg mb-2">{benefit.title}</h4>
+                  <p className="text-copy-muted text-sm">{benefit.desc}</p>
                 </div>
               ))}
             </div>
@@ -333,12 +333,12 @@ export default function PatternsGallery() {
 
         {/* Call to Action */}
         <div className="mt-12 lg:mt-16 text-center">
-          <div className="inline-flex flex-col sm:flex-row items-center gap-4 bg-gradient-to-r from-[#fbefe9] to-white p-6 rounded-2xl border border-[#f6dccf]">
+          <div className="inline-flex flex-col sm:flex-row items-center gap-4 bg-gradient-to-r from-blush to-surface p-6 rounded-2xl border border-peach">
             <div className="text-left">
-              <h3 className="font-display text-xl font-bold text-charcoal mb-2">
+              <h3 className="font-display text-xl font-bold text-ink mb-2">
                 Ready to Transform Your Space?
               </h3>
-              <p className="text-[#4f5356] max-w-2xl">
+              <p className="text-copy-muted max-w-2xl">
                 Each pattern is available in multiple colors and can be customized 
                 to match your architectural style. 
               </p>

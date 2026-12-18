@@ -9,7 +9,7 @@ export function RequestQuote() {
     <section className="py-16 lg:py-24">
       <div className="shell">
         <div className="mb-10 max-w-xl">
-          <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-rust uppercase">
+          <span className="mb-4 inline-block text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
             Get a Quote
           </span>
           <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">
@@ -21,7 +21,7 @@ export function RequestQuote() {
         </div>
 
         <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-          <div className="rounded-2xl border border-sand bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-2xl border border-sand bg-surface p-6 shadow-sm sm:p-8">
             <QuoteForm source="homepage" />
           </div>
 

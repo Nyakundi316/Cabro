@@ -277,22 +277,22 @@ export default function ProjectsPage() {
 
   return (
     <section
-      className="min-h-screen py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#f3ece1] to-white"
+      className="min-h-screen py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-linen to-surface"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* HERO */}
         <div className="mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border bg-white/80 px-4 py-1.5 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border bg-surface/80 px-4 py-1.5 mb-4">
             <span
               className="h-2 w-2 rounded-full animate-pulse"
               style={{ backgroundColor: BRAND_GOLD }}
             />
-            <span className="text-xs font-semibold tracking-[0.18em] uppercase text-[#3d4246]">
+            <span className="text-xs font-semibold tracking-[0.18em] uppercase text-copy">
               Portfolio
             </span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight">
             Our{" "}
             <span
               className="text-transparent bg-clip-text"
@@ -304,7 +304,7 @@ export default function ProjectsPage() {
             </span>
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base lg:text-lg text-[#3d4246] max-w-2xl">
+          <p className="mt-3 text-sm sm:text-base lg:text-lg text-copy max-w-2xl">
             A showcase of cabro installations, culverts, fencing posts, drainage
             works and other concrete solutions delivered with clean finishing.
           </p>
@@ -313,13 +313,13 @@ export default function ProjectsPage() {
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-charcoal bg-white border border-sand hover:bg-[#f3ece1] transition"
+              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-ink bg-surface border border-sand hover:bg-linen transition"
             >
               Request Quotation <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#3d4246] bg-white/70 border border-sand hover:bg-white transition"
+              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-copy bg-surface/70 border border-sand hover:bg-surface transition"
             >
               View Products <ArrowRight className="w-4 h-4" />
             </Link>
@@ -328,12 +328,12 @@ export default function ProjectsPage() {
 
         {/* FILTERS */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-8">
-          <div className="flex items-center gap-2 text-sm text-[#4f5356]">
+          <div className="flex items-center gap-2 text-sm text-copy-muted">
             <Filter className="w-4 h-4" />
             Filter by category
           </div>
 
-          <div className="inline-flex flex-wrap gap-2 bg-white/80 p-1.5 rounded-full border border-sand">
+          <div className="inline-flex flex-wrap gap-2 bg-surface/80 p-1.5 rounded-full border border-sand">
             {categories.map((c) => {
               const isActive = activeCategory === c.id;
               return (
@@ -343,8 +343,8 @@ export default function ProjectsPage() {
                   onClick={() => setActiveCategory(c.id)}
                   className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${
                     isActive
-                      ? "bg-charcoal text-white shadow-sm"
-                      : "bg-transparent text-[#3d4246] hover:bg-[#ede4d5]"
+                      ? "bg-ink text-surface shadow-sm"
+                      : "bg-transparent text-copy hover:bg-oat"
                   }`}
                 >
                   {c.label}
@@ -370,7 +370,7 @@ export default function ProjectsPage() {
                   setActive(p);
                   setActiveImage(p.cover);
                 }}
-                className="group w-full text-left rounded-2xl overflow-hidden bg-white border border-sand shadow-sm hover:shadow-md transition"
+                className="group w-full text-left rounded-2xl overflow-hidden bg-surface border border-sand shadow-sm hover:shadow-md transition"
               >
                 <div className="relative aspect-[4/3]">
                   <Image
@@ -391,21 +391,21 @@ export default function ProjectsPage() {
                         {p.location} • {p.date}
                       </p>
                     </div>
-                    <span className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 text-[10px] sm:text-xs font-semibold text-charcoal">
+                    <span className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-surface/90 text-[10px] sm:text-xs font-semibold text-ink">
                       View <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
 
                 <div className="p-4">
-                  <p className="text-sm text-[#3d4246] line-clamp-2">
+                  <p className="text-sm text-copy line-clamp-2">
                     {p.scope}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {p.tags.slice(0, 3).map((t) => (
                       <span
                         key={`${p.id}-${t}`}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#ede4d5] text-[#3d4246] px-2 py-1 text-[11px]"
+                        className="inline-flex items-center gap-1 rounded-full bg-oat text-copy px-2 py-1 text-[11px]"
                       >
                         <Tag className="w-3 h-3" />
                         {t}
@@ -420,23 +420,23 @@ export default function ProjectsPage() {
           /* EMPTY STATE + PROJECT TYPES (current mode since you have no projects yet) */
           <div className="mt-2 space-y-8">
             {/* Empty state message */}
-            <div className="rounded-2xl border border-dashed border-[#d3c8b6] bg-white/70 p-6 sm:p-8 text-center">
-              <p className="text-sm sm:text-base text-[#3d4246] font-medium">
+            <div className="rounded-2xl border border-dashed border-dune bg-surface/70 p-6 sm:p-8 text-center">
+              <p className="text-sm sm:text-base text-copy font-medium">
                 Verified case studies are being prepared.
               </p>
-              <p className="mt-2 text-xs sm:text-sm text-[#4f5356] max-w-xl mx-auto">
+              <p className="mt-2 text-xs sm:text-sm text-copy-muted max-w-xl mx-auto">
                 Explore the types of projects we support with
                 cabro, culverts, fencing posts, kerbs and other concrete
                 products. Contact us for a site-specific quotation.
               </p>
               <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
-                <span className="px-3 py-1 rounded-full bg-charcoal text-white">
+                <span className="px-3 py-1 rounded-full bg-ink text-surface">
                   Residential & Commercial
                 </span>
-                <span className="px-3 py-1 rounded-full bg-[#ede4d5] text-[#2c3134]">
+                <span className="px-3 py-1 rounded-full bg-oat text-ink-soft">
                   Industrial Yards
                 </span>
-                <span className="px-3 py-1 rounded-full bg-[#ede4d5] text-[#2c3134]">
+                <span className="px-3 py-1 rounded-full bg-oat text-ink-soft">
                   Farms & Plots
                 </span>
               </div>
@@ -504,7 +504,7 @@ export default function ProjectsPage() {
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl bg-white border border-sand shadow-sm overflow-hidden"
+                  className="rounded-2xl bg-surface border border-sand shadow-sm overflow-hidden"
                 >
                   <div className="relative h-32 sm:h-36">
                     <Image
@@ -516,13 +516,13 @@ export default function ProjectsPage() {
                     />
                   </div>
                   <div className="p-4 sm:p-5">
-                    <h3 className="font-display text-sm sm:text-base font-semibold text-charcoal">
+                    <h3 className="font-display text-sm sm:text-base font-semibold text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#3d4246]">
+                    <p className="mt-1.5 text-xs sm:text-sm text-copy">
                       {item.desc}
                     </p>
-                    <ul className="mt-2.5 space-y-1.5 text-xs text-[#3d4246]">
+                    <ul className="mt-2.5 space-y-1.5 text-xs text-copy">
                       {item.points.map((p) => (
                         <li key={p} className="flex gap-2">
                           <span
@@ -559,7 +559,7 @@ export default function ProjectsPage() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 10 }}
               transition={{ duration: 0.25 }}
-              className="relative w-full max-w-6xl bg-white rounded-3xl overflow-hidden shadow-2xl"
+              className="relative w-full max-w-6xl bg-surface rounded-3xl overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close */}
@@ -589,11 +589,11 @@ export default function ProjectsPage() {
                 {/* Details */}
                 <div className="p-6 sm:p-8">
                   <div className="mb-4">
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-charcoal">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-ink">
                       {active.title}
                     </h3>
 
-                    <div className="mt-2 flex flex-wrap gap-3 text-xs sm:text-sm text-[#4f5356]">
+                    <div className="mt-2 flex flex-wrap gap-3 text-xs sm:text-sm text-copy-muted">
                       <span className="inline-flex items-center gap-2">
                         <MapPin className="w-4 h-4" />
                         {active.location}
@@ -604,7 +604,7 @@ export default function ProjectsPage() {
                       </span>
                     </div>
 
-                    <p className="mt-3 text-sm sm:text-base text-[#3d4246] leading-relaxed">
+                    <p className="mt-3 text-sm sm:text-base text-copy leading-relaxed">
                       {active.scope}
                     </p>
                   </div>
@@ -613,7 +613,7 @@ export default function ProjectsPage() {
                     {active.highlights.map((h) => (
                       <div
                         key={h}
-                        className="rounded-xl bg-[#f3ece1] border border-[#ede4d5] p-3 text-sm text-[#2c3134]"
+                        className="rounded-xl bg-linen border border-oat p-3 text-sm text-ink-soft"
                       >
                         {h}
                       </div>
@@ -632,7 +632,7 @@ export default function ProjectsPage() {
                         onClick={() => setActiveImage(src)}
                         className={`relative aspect-square rounded-xl overflow-hidden border transition ${
                           activeImage === src
-                            ? "border-charcoal"
+                            ? "border-ink"
                             : "border-sand hover:border-grey"
                         }`}
                       >
@@ -651,7 +651,7 @@ export default function ProjectsPage() {
                     {active.tags.map((t) => (
                       <span
                         key={t}
-                        className="inline-flex items-center rounded-full bg-[#ede4d5] text-[#3d4246] px-3 py-1 text-xs"
+                        className="inline-flex items-center rounded-full bg-oat text-copy px-3 py-1 text-xs"
                       >
                         {t}
                       </span>
@@ -661,7 +661,7 @@ export default function ProjectsPage() {
                   <div className="mt-7">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center justify-center w-full sm:w-auto rounded-full px-5 py-2.5 text-sm font-semibold text-charcoal bg-white border border-sand hover:bg-[#f3ece1] transition"
+                      className="inline-flex items-center justify-center w-full sm:w-auto rounded-full px-5 py-2.5 text-sm font-semibold text-ink bg-surface border border-sand hover:bg-linen transition"
                     >
                       Get a Quote <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>

@@ -35,13 +35,13 @@ const areaBucket = (area: number) =>
   area < 50 ? AREA_SIZES[0] : area <= 200 ? AREA_SIZES[1] : area <= 500 ? AREA_SIZES[2] : AREA_SIZES[3];
 
 const field =
-  "block w-full rounded-xl border border-charcoal/25 bg-white py-3 text-base text-charcoal tabular-nums outline-none transition placeholder:text-grey focus:border-rust focus:ring-2 focus:ring-rust/25 sm:text-sm";
+  "block w-full rounded-xl border border-ink/25 bg-surface py-3 text-base text-ink tabular-nums outline-none transition placeholder:text-grey focus:border-rust focus:ring-2 focus:ring-rust/25 sm:text-sm";
 const togglePill =
-  "cursor-pointer rounded-full px-3.5 py-1.5 text-sm text-charcoal/75 transition-colors hover:text-charcoal has-checked:bg-white has-checked:font-semibold has-checked:text-charcoal has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
+  "cursor-pointer rounded-full px-3.5 py-1.5 text-sm text-ink/75 transition-colors hover:text-ink has-checked:bg-surface has-checked:font-semibold has-checked:text-ink has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
 const allowancePill =
-  "cursor-pointer rounded-full border border-charcoal/20 px-3.5 py-1.5 text-sm text-charcoal/85 transition-colors hover:border-charcoal/40 has-checked:border-rust has-checked:bg-rust has-checked:font-semibold has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
+  "cursor-pointer rounded-full border border-ink/20 px-3.5 py-1.5 text-sm text-ink/85 transition-colors hover:border-ink/40 has-checked:border-rust has-checked:bg-rust has-checked:font-semibold has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
 const blockChoice =
-  "group relative cursor-pointer rounded-xl border border-charcoal/15 bg-white transition hover:border-charcoal/35 has-checked:border-rust has-checked:ring-1 has-checked:ring-rust has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
+  "group relative cursor-pointer rounded-xl border border-ink/15 bg-surface transition hover:border-ink/35 has-checked:border-rust has-checked:ring-1 has-checked:ring-rust has-focus-visible:ring-2 has-focus-visible:ring-rust/50";
 
 function CheckBadge() {
   return (
@@ -110,10 +110,10 @@ export function CabroCalculator() {
           {/* AREA */}
           <section aria-labelledby={`${uid}-area`}>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 id={`${uid}-area`} className="font-display text-lg font-bold text-charcoal">
-                <span className="mr-2 text-rust">1</span>Measure your area
+              <h3 id={`${uid}-area`} className="font-display text-lg font-bold text-ink">
+                <span className="mr-2 text-accent">1</span>Measure your area
               </h3>
-              <div role="radiogroup" aria-label="How to enter the area" className="inline-flex rounded-full bg-charcoal/[0.07] p-1">
+              <div role="radiogroup" aria-label="How to enter the area" className="inline-flex rounded-full bg-ink/[0.07] p-1">
                 {(
                   [
                     ["total", "I know the m²"],
@@ -136,7 +136,7 @@ export function CabroCalculator() {
 
             {mode === "total" ? (
               <label className="mt-5 block max-w-xs">
-                <span className="text-sm font-medium text-charcoal">Total area to pave</span>
+                <span className="text-sm font-medium text-ink">Total area to pave</span>
                 <span className="relative mt-1.5 block">
                   <input
                     inputMode="decimal"
@@ -181,7 +181,7 @@ export function CabroCalculator() {
                         placeholder="8"
                         className={`${field} px-3`}
                       />
-                      <span className="text-right text-sm font-medium tabular-nums text-charcoal">
+                      <span className="text-right text-sm font-medium tabular-nums text-ink">
                         {sectionArea(s) ? sqm(sectionArea(s)) : "–"}
                       </span>
                       {sections.length > 1 ? (
@@ -189,7 +189,7 @@ export function CabroCalculator() {
                           type="button"
                           onClick={() => setSections((list) => list.filter((x) => x.id !== s.id))}
                           aria-label={`Remove section ${i + 1}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-full text-slate transition hover:bg-black/5 hover:text-charcoal"
+                          className="flex h-8 w-8 items-center justify-center rounded-full text-slate transition hover:bg-black/5 hover:text-ink"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -205,7 +205,7 @@ export function CabroCalculator() {
                     <button
                       type="button"
                       onClick={addSection}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#ad4527] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-deep hover:underline"
                     >
                       <Plus className="h-4 w-4" />
                       Add another section
@@ -217,7 +217,7 @@ export function CabroCalculator() {
             )}
 
             <fieldset className="mt-6">
-              <legend className="text-sm font-medium text-charcoal">Extra for cuts &amp; breakage</legend>
+              <legend className="text-sm font-medium text-ink">Extra for cuts &amp; breakage</legend>
               <div className="mt-2 flex flex-wrap gap-2">
                 {ALLOWANCES.map((option) => (
                   <label key={option.percent} className={allowancePill}>
@@ -238,8 +238,8 @@ export function CabroCalculator() {
 
           {/* BLOCKS: the catalogue price list doubles as the picker */}
           <fieldset>
-            <legend className="font-display text-lg font-bold text-charcoal">
-              <span className="mr-2 text-rust">2</span>Pick your block
+            <legend className="font-display text-lg font-bold text-ink">
+              <span className="mr-2 text-accent">2</span>Pick your block
             </legend>
             <p className="mt-1 text-sm text-slate">
               {priced
@@ -247,7 +247,7 @@ export function CabroCalculator() {
                 : "Prices are per square metre. Enter your area to see the total for each block."}
             </p>
 
-            <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-charcoal/10 pb-2">
+            <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-ink/10 pb-2">
               <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate">Ordinary shape cabro</h4>
               <span className="hidden text-xs text-slate sm:inline">Choose a thickness</span>
             </div>
@@ -270,13 +270,13 @@ export function CabroCalculator() {
                     <Image src={b.image} alt="" fill sizes="(max-width: 640px) 56px, 200px" className="object-cover" />
                   </span>
                   <span className="min-w-0 flex-1 sm:px-3 sm:pt-2.5 sm:pb-2.5">
-                    <span className="block font-display text-base font-bold leading-tight text-charcoal sm:text-lg">
+                    <span className="block font-display text-base font-bold leading-tight text-ink sm:text-lg">
                       {b.thicknessMm}mm
                     </span>
                     <span className="block text-xs text-slate">{kes(b.pricePerM2)} / m²</span>
                   </span>
                   {priced && (
-                    <span className="shrink-0 text-sm font-semibold tabular-nums text-charcoal sm:-mt-1 sm:px-3 sm:pb-3">
+                    <span className="shrink-0 text-sm font-semibold tabular-nums text-ink sm:-mt-1 sm:px-3 sm:pb-3">
                       {kes(costOf(b))}
                     </span>
                   )}
@@ -284,7 +284,7 @@ export function CabroCalculator() {
               ))}
             </div>
 
-            <div className="mt-8 flex items-baseline justify-between gap-4 border-b border-charcoal/10 pb-2">
+            <div className="mt-8 flex items-baseline justify-between gap-4 border-b border-ink/10 pb-2">
               <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate">3D paving blocks</h4>
               <span className="text-xs text-slate">All 60mm</span>
             </div>
@@ -303,11 +303,11 @@ export function CabroCalculator() {
                     <Image src={b.image} alt="" fill sizes="56px" className="object-cover" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-charcoal">{b.short}</span>
+                    <span className="block truncate text-sm font-semibold text-ink">{b.short}</span>
                     <span className="block text-xs text-slate">{kes(b.pricePerM2)} / m²</span>
                   </span>
                   {priced && (
-                    <span className="shrink-0 text-sm font-semibold tabular-nums text-charcoal">{kes(costOf(b))}</span>
+                    <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">{kes(costOf(b))}</span>
                   )}
                 </label>
               ))}
