@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
     ],
   },
   turbopack: {
+    // A stray lockfile in the home folder otherwise makes Next guess C:\Users\Admin as the root
+    root: __dirname,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
